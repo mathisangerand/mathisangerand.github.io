@@ -23,12 +23,12 @@
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body)"></script>{% endif %}
 </head>
-<body class="{{ page.accent | default: 'blue' }}">
+<body class="{{ page.accent | default: 'blue' }}{% if page.wide %} wide{% endif %}">
 <a class="skip" href="#main">Skip to the content</a>
 <header class="top">
   {% if page.url == '/' %}<h1 class="name">{{ site.title }}</h1>{% else %}<p class="name"><a href="{{ '/' | relative_url }}">{{ site.title }}</a></p>{% endif %}
   <nav aria-label="Pages">
-    {% for item in site.data.menu %}<a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% elsif item.url != '/' and page.url contains item.url %} aria-current="true"{% endif %}>{{ item.name }}{% if item.under %}<small>{{ item.under }}</small>{% endif %}</a>
+    {% for item in site.data.menu %}<a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% elsif item.url != '/' and page.url contains item.url %} aria-current="true"{% endif %}>{{ item.name }}{% if item.logo %}<img src="{{ item.logo | relative_url }}" width="18" height="18" alt="">{% endif %}</a>
     {% endfor %}
   </nav>
 </header>
@@ -37,7 +37,7 @@
 </main>
 <footer>
   <p>{{ site.title }}, {{ site.time | date: "%Y" }}</p>
-  <p>{% include email.html %} <a href="https://github.com/{{ site.github_user | default: 'mathisangerand' }}">GitHub</a> <a href="{{ '/blog/feed.xml' | relative_url }}">RSS</a> <a href="{{ '/ai-disclosure/' | relative_url }}">AI disclosure</a></p>
+  <p>{% include email.html %} <a class="icon" href="https://github.com/{{ site.github_user }}" title="GitHub" aria-label="GitHub">{% include icon.html name="github" %}</a> <a class="icon" href="{{ '/blog/feed.xml' | relative_url }}" title="RSS feed of the blog" aria-label="RSS feed of the blog">{% include icon.html name="rss" %}</a> <a href="{{ '/ai-disclosure/' | relative_url }}">AI disclosure</a></p>
 </footer>
 <script>
 // writes the email address, which is stored in two parts

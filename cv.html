@@ -6,7 +6,7 @@ accent: teal
 description: Education, research and other experience of Mathis Angerand.
 ---
 <h1>CV</h1>
-<p><a class="button" href="{{ '/assets/cv/Mathis_Angerand_CV.pdf' | relative_url }}">Download the PDF</a></p>
+<p><a class="button" href="{{ '/assets/cv/Mathis_Angerand_CV.pdf' | relative_url }}">{% include icon.html name="download" %}Download the PDF</a></p>
 {% for s in site.data.cv %}
 <section>
   <h2>{{ s.section }}</h2>

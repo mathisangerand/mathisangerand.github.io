@@ -12,7 +12,8 @@ Source of [mathisangerand.github.io](https://mathisangerand.github.io), built by
 | CV page | `_data/cv.yml` |
 | CV in PDF | `assets/cv/Mathis_Angerand_CV.pdf`, source in `cv-source/` |
 | Colours and layout | `assets/style.css` |
-| The drawing, its titles and thoughts | first lines of `assets/drawing.js` |
+| The drawing and its thoughts | first lines of `assets/drawing.js`, titles and their links in `index.html` |
+| Symbols of the links (email, GitHub, RSS, download) | `_includes/icon.html` |
 | A new post | a file named `YEAR-MONTH-DAY-title.md` in `_posts/`, starting from `_drafts/example-post.md` |
 
-Code under the MIT licence (see `LICENSE`). Crimson Text is under the SIL Open Font License (see `assets/fonts/`).
+Code under the MIT licence (see `LICENSE`). The symbols are from [Octicons](https://github.com/primer/octicons) (MIT). The REBOND logo belongs to the association. Crimson Text is under the SIL Open Font License (see `assets/fonts/`).

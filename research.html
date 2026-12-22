@@ -3,9 +3,17 @@ layout: default
 title: Research
 permalink: /research/
 accent: green
+wide: true
 description: Two projects on internal representations, one on spontaneous thought and one on the map of a room in the mouse hippocampus.
 ---
-<h1>Research</h1>
+<div class="research">
+<div class="summary">
+  <h1>Research</h1>
+  <nav aria-label="Projects">{% for p in site.data.projects %}
+    <a href="#{{ p.id }}">{{ p.short }}<small>{{ p.place }}</small></a>{% endfor %}
+  </nav>
+</div>
+<div>
 {% for p in site.data.projects %}
 <article class="project" id="{{ p.id }}">
   <h2>{{ p.title }}</h2>
@@ -15,7 +23,7 @@ description: Two projects on internal representations, one on spontaneous though
       <dt>When</dt><dd>{{ p.when }}</dd>
       <dt>Where</dt><dd>{{ p.where }}</dd>
       <dt>With</dt><dd>{{ p.with }}</dd>
-      <dt>Code</dt><dd><a href="{{ p.code }}">{{ p.code | split: '/' | last }}</a></dd>
+      <dt><a class="icon" href="{{ p.code }}" title="Code on GitHub" aria-label="Code on GitHub">{% include icon.html name="github" %}</a></dt><dd><a href="{{ p.code }}">{{ p.code | split: '/' | last }}</a></dd>
     </dl>
   </div>
   <figure class="figure">
@@ -24,3 +32,17 @@ description: Two projects on internal representations, one on spontaneous though
   </figure>
 </article>
 {% endfor %}
+</div>
+</div>
+<script>
+// marks, in the summary, the project being read
+(function () {
+  const links = [...document.querySelectorAll('.summary nav a')], projects = links.map(a => document.querySelector(a.getAttribute('href')));
+  const mark = () => {
+    const end = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+    let k = 0; projects.forEach((p, i) => { if (p.getBoundingClientRect().top < innerHeight * .4) k = i; }); if (end) k = projects.length - 1;
+    links.forEach((a, i) => i === k ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+  };
+  addEventListener('scroll', mark, { passive: true }); addEventListener('resize', mark); mark();
+})();
+</script>

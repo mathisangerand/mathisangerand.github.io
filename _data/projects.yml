@@ -1,6 +1,9 @@
-# One entry per project with a public repository. "drawing" is a file in _includes, "caption" the text under it.
+# One entry per project with a public repository. "drawing" is a file in _includes, "caption" the text under it,
+# "short" and "place" the two lines in the list on the left. Keep "title" under about 70 characters, to fit on one line.
 - id: thoughts
-  title: How far apart are two thoughts?
+  title: Semantic encoders for spontaneous-thought reports
+  short: Spontaneous thought
+  place: LSCP, 2026
   when: 2026, four months
   where: Master internship, LSCP, ENS Paris–PSL
   with: Python, FastText, sentence embeddings, Qwen and BERT
@@ -14,7 +17,9 @@
 
     The repository holds the code and invented examples. The reports of the participants are private.
 - id: morph
-  title: Same room, or a new one?
+  title: CA3 spatial coding along a square-to-circle morph continuum
+  short: CA3 spatial coding
+  place: Donato lab, 2025
   when: 2025, four months
   where: Master thesis, Donato lab, Biozentrum, University of Basel
   with: Python, calcium imaging, a modified version of Opexebo

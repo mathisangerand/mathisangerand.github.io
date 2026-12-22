@@ -6,9 +6,13 @@ title: Home
   <div class="intro">
     <p>Hello! I study cognitive science at ENS Paris–PSL, after an engineering degree at ESPCI Paris–PSL.</p>
     <p>I'm interested in internal representations, in brains and in machines.</p>
-    <p class="links">{% include email.html %} <a href="https://github.com/{{ site.github_user }}">GitHub</a> <a href="{{ '/assets/cv/Mathis_Angerand_CV.pdf' | relative_url }}">CV (PDF)</a></p>
+    <p class="links">{% include email.html %} <a class="icon" href="https://github.com/{{ site.github_user }}" title="GitHub" aria-label="GitHub">{% include icon.html name="github" %}</a> <a class="icon" href="{{ '/assets/cv/Mathis_Angerand_CV.pdf' | relative_url }}" title="CV in PDF">{% include icon.html name="download" %}CV</a></p>
   </div>
-  <canvas id="drawing" width="740" height="384" role="img" aria-label="Animated drawing with two maps. Left, hippocampal spatial code: a mouse explores a box, and groups of cells fire at given places. Right, train of thought: the same path goes through groups of related thoughts, such as my last birthday, then chocolate cake. The cursor leads the mouse."></canvas>
+  <div class="maps">
+    <a href="{{ '/research/#morph' | relative_url }}">Hippocampal spatial code</a>
+    <a href="{{ '/research/#thoughts' | relative_url }}">Train of thought</a>
+    <canvas id="drawing" width="740" height="384" role="img" aria-label="Animated drawing with two maps. Left, hippocampal spatial code: a mouse explores a box, and groups of cells fire at given places. Right, train of thought: the same path goes through groups of related thoughts, such as my last birthday, then chocolate cake. The cursor leads the mouse."></canvas>
+  </div>
 </section>
 
 <section>
