@@ -37,7 +37,7 @@
 </main>
 <footer>
   <p>{{ site.title }}, {{ site.time | date: "%Y" }}</p>
-  <p>{% include email.html %} <a href="https://github.com/{{ site.github_user | default: 'mathisangerand' }}">GitHub</a> <a href="{{ '/blog/feed.xml' | relative_url }}">RSS</a></p>
+  <p>{% include email.html %} <a href="https://github.com/{{ site.github_user | default: 'mathisangerand' }}">GitHub</a> <a href="{{ '/blog/feed.xml' | relative_url }}">RSS</a> <a href="{{ '/ai-disclosure/' | relative_url }}">AI disclosure</a></p>
 </footer>
 <script>
 // writes the email address, which is stored in two parts
