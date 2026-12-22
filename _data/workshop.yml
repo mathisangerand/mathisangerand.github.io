@@ -10,7 +10,7 @@ slides:                                   # images are in assets/images/rebond
     alt: "Slide in French with two studies. In the first, ChatGPT's answers to patients are rated more empathetic than doctors' answers, 45% against 5%. In the second, the people who use ChatGPT most each day report more loneliness and dependence. Question: how can a machine that listens and speaks so well leave us more alone?"
     text: "Health professionals preferred ChatGPT's answers to those of doctors in [79% of comparisons](https://jamanetwork.com/journals/jamainternalmedicine/fullarticle/2804309). Yet in [a study by OpenAI and MIT](https://www.media.mit.edu/posts/openai-mit-research-collaboration-affective-use-and-emotional-wellbeing-in-chatgpt/), heavier daily use went with more loneliness. How can a machine that listens so well leave us more alone?"
 
-works_intro: "Extracts from films and series open the debates. Long before chatbots, fiction pictured the machine as a threat, an impostor, a companion or a substitute for the dead."
+works_intro: "Extracts from films and series, along with paintings, are used during the sessions to introduce topics and questions. Below is a non-exhaustive list of works related to the themes of the workshop."
 works:
   - titles:
       - { name: "2001: A Space Odyssey", by: "Stanley Kubrick, 1968" }
@@ -29,12 +29,6 @@ works:
       - { name: "Black Mirror: Be Right Back", by: "Owen Harris, 2013" }
     text: "The machine as a substitute for the dead. A service recreates a man from the messages he left, then gives him a voice and a body. The copy speaks like him, but knows only what he wrote."
     question: "If a machine speaks exactly like someone, what is missing for it to be that person?"
-  - titles:
-      - { name: The Taste of Others, by: "Agnès Jaoui, 2000" }
-      - { name: "Bienvenue chez les Ch'tis", by: "Dany Boon, 2008" }
-      - { name: BlacKkKlansman, by: "Spike Lee, 2018" }
-    text: "Three films without machines, in which an accent, a word or a cultural reference is enough to place someone in society."
-    question: "If we all talk to the same machines, will we end up talking the same way?"
   - titles:
       - { name: The Tower of Babel, by: "Pieter Bruegel the Elder, 1563" }
     text: "The painting takes up the biblical story of a people who shared one language, and lost it."
