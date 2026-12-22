@@ -7,15 +7,13 @@ description: Humans and AI, a weekly debate workshop on the brain and artificial
 ---
 <h1>Humans and AI <small>REBOND</small></h1>
 
-<p><a href="{{ site.data.workshop.site }}">REBOND</a> is a French association of student volunteers, present in ten cities. Its members give half a day a week to run tutoring, cultural and sports activities, and mentoring.</p>
+<p><a href="{{ site.data.workshop.site }}">REBOND</a> is a French association founded in 2025. It mobilises higher-education students to contribute to public efforts to support people in prison and help them reintegrate into society. Its volunteers, present in ten French cities, run activities in prisons, including tutoring, sport and cultural activities, as well as information and awareness campaigns for the public.</p>
 
-<p>Within REBOND, I design and run a weekly workshop on the brain and artificial intelligence, for adults who are not specialists. Each session compares what cognitive science knows about human abilities with what current AI systems do, then opens a debate on a question that has no settled answer. Published studies, news and films provide the material.</p>
-
-<p>The goal is for participants to build and defend their own position on a technology that is changing how we work, get information and speak to each other.</p>
+<p>Within REBOND, I design and run a weekly workshop on the brain and artificial intelligence, for adults who are not specialists. The goal is for participants to build and discuss their own position on a technology that is changing how we work, get information and speak to each other.</p>
 
 <section class="slides">
   <h2>From the sessions</h2>
-  <p>Two slides from the first session, on language. The workshop is held in French.</p>
+  <p>Two slides from the 2026 sessions (the workshop is held in French).</p>
   <div>{% for s in site.data.workshop.slides %}{% assign image = s.image | prepend: '/assets/images/rebond/' | relative_url %}
     <figure><a href="{{ image }}"><img src="{{ image }}" width="1600" height="900" alt="{{ s.alt | escape }}"></a><figcaption>{{ s.text | markdownify | remove: '<p>' | remove: '</p>' }}</figcaption></figure>{% endfor %}
   </div>
