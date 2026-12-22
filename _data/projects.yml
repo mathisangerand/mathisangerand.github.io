@@ -1,0 +1,27 @@
+# One entry per project with a public repository. "drawing" is a file in _includes.
+- id: thoughts
+  title: How far apart are two thoughts?
+  when: 2026, four months
+  where: Master internship, LSCP, ENS Paris–PSL
+  with: Python, FastText, sentence embeddings, Qwen and BERT
+  code: https://github.com/mathisangerand/Thought-Encoders_Public
+  drawing: diagram-thoughts.svg
+  text: |
+    In a thought-sampling experiment, a beep sounds and people say what was on their mind, in a word or a few words. To follow a mind as it wanders, each report has to become a position in a space of meanings, or a distance to the thought before.
+
+    This project compares three ways to do that. Word vectors give every word a fixed point. Sentence embeddings give a point to the whole phrase. A language model gives no point at all: it says how surprising the next report is, given the ones before.
+
+    The repository holds the code and invented examples. The reports of the participants are private.
+- id: morph
+  title: Same room, or a new one?
+  when: 2025, four months
+  where: Master thesis, Donato lab, Biozentrum, University of Basel
+  with: Python, calcium imaging, a modified version of Opexebo
+  code: https://github.com/mathisangerand/MorphExp_Public
+  drawing: diagram-morph.svg
+  text: |
+    Some cells of the hippocampus fire only when a mouse is at a given place. Together they form a map of the room. But what happens to the map when the room itself changes?
+
+    Here the mouse explores a box whose walls move step by step, from a familiar square to a familiar circle, while a miniature microscope records a region of the hippocampus called CA3. The code compares the maps of these boxes at three levels: which cells take part, where each one fires, and the population as a whole.
+
+    The repository holds the analysis code. The recordings are not public.

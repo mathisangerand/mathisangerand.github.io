@@ -1,0 +1,38 @@
+# Content of the Workshops page.
+stops:
+  - Can we still tell the difference?
+  - Why do we believe it understands us?
+  - Is talking to a machine still talking to someone?
+  - Can we make the dead speak?
+  - If we keep talking with machines, will we all end up talking the same way?
+votes:
+  - question: If we can no longer hear the difference between a human and a machine, does it still matter?
+    left: It no longer matters
+    right: It always matters
+    then: What does a friend give you that a machine cannot?
+  - question: Is talking to a machine still talking to someone?
+    left: Not at all
+    right: Yes, fully
+    then: "A listener that never tires and never judges: a gift, or a trap?"
+  - question: Would you want a machine to remember you?
+    left: Never
+    right: Everything
+    then: What would you forbid it to keep?
+themes:
+  - name: Perception
+    question: Is the danger believing what is false, or no longer believing what is true?
+  - name: Memory
+    question: A program trained on the messages of someone you loved, is it still them?
+  - name: Attention
+    question: Should attention be protected, like health?
+  - name: Learning, emotions, consciousness
+    question: What do we do that a machine does not?
+examples:
+  - name: Human or machine?
+    text: Short texts are read aloud, some written by people, some by an AI. Everyone votes, then says what gave them away.
+  - name: Finish the sentence
+    text: I start a sentence and the whole room ends it with the same word. A chatbot also predicts the next word. Is that understanding?
+  - name: The word that was never there
+    text: After hearing a list of words, many of us are sure we heard one that was not on it. Memory rebuilds more than it records.
+  - name: Films as arguments
+    text: Blade Runner, Her, Black Mirror and My Fair Lady each defend a position. We take sides.

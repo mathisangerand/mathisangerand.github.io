@@ -1,0 +1,24 @@
+---
+layout: default
+title: Research
+permalink: /research/
+accent: green
+description: Two projects on internal representations, one on spontaneous thought and one on the map of a room in the mouse hippocampus.
+---
+<h1>Research</h1>
+<p class="lead">Two projects, one question: how does a brain, or a model, keep the world inside? The drawings show the question each project asks. They are illustrations with invented examples, not results.</p>
+{% for p in site.data.projects %}
+<article class="project" id="{{ p.id }}">
+  <h2>{{ p.title }}</h2>
+  <div class="about">
+    <div>{{ p.text | markdownify }}</div>
+    <dl class="facts">
+      <dt>When</dt><dd>{{ p.when }}</dd>
+      <dt>Where</dt><dd>{{ p.where }}</dd>
+      <dt>With</dt><dd>{{ p.with }}</dd>
+      <dt>Code</dt><dd><a href="{{ p.code }}">{{ p.code | split: '/' | last }}</a></dd>
+    </dl>
+  </div>
+  <div class="figure" tabindex="0" role="group" aria-label="Drawing of the project">{% include {{ p.drawing }} %}</div>
+</article>
+{% endfor %}

@@ -1,0 +1,41 @@
+<svg viewBox="0 0 720 330" role="img" aria-label="Three beeps along a line. At each beep a person reports a thought: rain, wet shoes, call the dentist. Below, three ways to measure how far apart two thoughts are.">
+<path d="M20,128 C120,112 210,144 330,128 S560,112 700,128" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M73,26 h74 q14,0 14,14 v18 q0,14 -14,14 h-23 l-14,18 l-4,-18 h-33 q-14,0 -14,-14 v-18 q0,-14 14,-14 Z" fill="var(--blue)" transform="translate(3 2.5)"/>
+<path d="M73,26 h74 q14,0 14,14 v18 q0,14 -14,14 h-23 l-14,18 l-4,-18 h-33 q-14,0 -14,-14 v-18 q0,-14 14,-14 Z" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="110" y="57" text-anchor="middle" class="mid">rain</text>
+<circle cx="106" cy="126" r="7" fill="var(--red)" stroke="var(--ink)" stroke-width="2"/>
+<path d="M119,118 q6,8 0,16 M126,113 q10,13 0,26" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M276,26 h128 q14,0 14,14 v18 q0,14 -14,14 h-50 l-14,18 l-4,-18 h-60 q-14,0 -14,-14 v-18 q0,-14 14,-14 Z" fill="var(--yellow)" transform="translate(3 2.5)"/>
+<path d="M276,26 h128 q14,0 14,14 v18 q0,14 -14,14 h-50 l-14,18 l-4,-18 h-60 q-14,0 -14,-14 v-18 q0,-14 14,-14 Z" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="340" y="57" text-anchor="middle" class="mid">wet shoes</text>
+<circle cx="336" cy="126" r="7" fill="var(--red)" stroke="var(--ink)" stroke-width="2"/>
+<path d="M349,118 q6,8 0,16 M356,113 q10,13 0,26" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M491,26 h178 q14,0 14,14 v18 q0,14 -14,14 h-75 l-14,18 l-4,-18 h-85 q-14,0 -14,-14 v-18 q0,-14 14,-14 Z" fill="var(--pink)" transform="translate(3 2.5)"/>
+<path d="M491,26 h178 q14,0 14,14 v18 q0,14 -14,14 h-75 l-14,18 l-4,-18 h-85 q-14,0 -14,-14 v-18 q0,-14 14,-14 Z" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="580" y="57" text-anchor="middle" class="mid">call the dentist</text>
+<circle cx="576" cy="126" r="7" fill="var(--red)" stroke="var(--ink)" stroke-width="2"/>
+<path d="M589,118 q6,8 0,16 M596,113 q10,13 0,26" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="225" y="164" text-anchor="middle">how far?</text>
+<text x="460" y="164" text-anchor="middle">how far?</text>
+<path d="M20,206 h196 v106 h-196 Z" fill="var(--soft)" transform="translate(3 2.5)"/>
+<path d="M20,206 h196 v106 h-196 Z" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="58" cy="236" r="8" fill="var(--blue)" stroke="var(--ink)" stroke-width="2"/>
+<circle cx="92" cy="262" r="8" fill="var(--yellow)" stroke="var(--ink)" stroke-width="2"/>
+<circle cx="180" cy="232" r="8" fill="var(--pink)" stroke="var(--ink)" stroke-width="2"/>
+<path d="M65,242 L85,256 M100,259 L173,236" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="118" y="300" text-anchor="middle">one point per word</text>
+<path d="M262,206 h196 v106 h-196 Z" fill="var(--soft)" transform="translate(3 2.5)"/>
+<path d="M262,206 h196 v106 h-196 Z" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M282,232 h56 v24 h-56 Z" fill="var(--yellow)" transform="translate(3 2.5)"/>
+<path d="M282,232 h56 v24 h-56 Z" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M346,244 h30 m-8,-6 l8,6 l-8,6" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="408" cy="244" r="13" fill="var(--yellow)" stroke="var(--ink)" stroke-width="2"/>
+<text x="360" y="300" text-anchor="middle">one point per phrase</text>
+<path d="M504,206 h196 v106 h-196 Z" fill="var(--soft)" transform="translate(3 2.5)"/>
+<path d="M504,206 h196 v106 h-196 Z" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M548,266 a54,46 0 0 1 108,0 Z" fill="var(--paper)" transform="translate(3 2.5)"/>
+<path d="M548,266 a54,46 0 0 1 108,0 Z" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M602,264 L628,234" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="602" cy="265" r="4" fill="var(--ink)"/>
+<text x="602" y="300" text-anchor="middle">surprise at the next one</text>
+</svg>

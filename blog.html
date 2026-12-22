@@ -1,0 +1,10 @@
+---
+layout: default
+title: Blog
+permalink: /blog/
+accent: red
+description: Notes on cognition, language models and the questions in between.
+---
+<h1>Blog</h1>
+{% if site.posts.size > 0 %}{% include posts.html %}{% else %}
+<p class="lead">The first post is being written.</p>{% endif %}

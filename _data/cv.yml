@@ -1,0 +1,60 @@
+# Content of the CV page. The PDF is a separate file: assets/cv/Mathis_Angerand_CV.pdf
+- section: Education
+  entries:
+    - when: 2025–2028
+      what: M.Sc. Cognitive Sciences
+      where: Normalien, ENS Paris–PSL
+      text: Applied mathematics for AI, cognitive modelling, neurosciences.
+    - when: 2022–2025
+      what: M.Sc. Natural Sciences (diplôme d'ingénieur)
+      where: ESPCI Paris–PSL
+      text: Deep learning, neuroscience and imaging, optical physics. GPA 3.83/4.
+    - when: 2020–2022
+      what: CPGE BCPST (mathematics and biology)
+      where: Lycée Lakanal
+      text: Two-year intensive science programme, admission to ESPCI through national competitive exams.
+- section: Research
+  entries:
+    - when: 2026
+      what: Master internship, NLP and experimental psychology
+      where: LSCP, ENS Paris–PSL
+      text: Evaluating semantic encoders for reports of spontaneous thought. [Project](/research/#thoughts)
+    - when: 2025
+      what: Master thesis, cognitive neuroscience
+      where: Donato lab, University of Basel
+      text: Memory encoding and the dynamics of spatial-code attractors in the mouse hippocampus. [Project](/research/#morph)
+    - when: 2024
+      what: Independent biophysics project
+      where: ESPCI Paris–PSL
+      text: Growth geometry of swimming bacteria in low-density gels.
+    - when: 2023
+      what: Biozentrum summer research fellowship
+      where: Donato lab, University of Basel
+      text: Influence of recent experience on the CA3 spatial code in mice.
+- section: Outside research
+  entries:
+    - when: 2026
+      what: Volunteer
+      where: REBOND
+      text: I design and run a weekly debate workshop on humans and AI. [What we discuss](/workshops/)
+    - when: 2024
+      what: Clinical study manager
+      where: Sysnav
+      text: Six clinical studies on Angelman syndrome, across Latin America, the US, Canada, the EU and the UK.
+    - when: 2023–2024
+      what: Co-president
+      where: PC Durable, ESPCI Paris–PSL
+      text: Student association on ecological questions in engineering careers.
+    - when: 2020–2026
+      what: Private teacher
+      text: Mathematics, biology, geology, physics, chemistry, English.
+- section: Skills
+  entries:
+    - when: Deep learning
+      text: Causal language models, sentence transformers, hidden-state representations, CNNs, FastText, model distillation.
+    - when: Software
+      text: Python, Matlab, ImageJ/Fiji, DeepLabCut.
+    - when: Languages
+      text: French (native), English (fluent), Swahili (basic).
+    - when: Music
+      text: Drums, bass, guitar.

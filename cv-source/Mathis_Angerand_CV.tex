@@ -1,0 +1,154 @@
+%==============================================================
+%  Mathis ANGERAND, CV for the website
+%  Compile with: pdflatex Mathis_Angerand_CV.tex
+%  The published PDF is assets/cv/Mathis_Angerand_CV.pdf
+%==============================================================
+\documentclass[a4paper,10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{charter}
+\usepackage[left=1.4cm,right=1.4cm,top=1.0cm,bottom=0.9cm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{textcomp}
+\usepackage{tabularx}
+\usepackage{fontawesome5}
+\usepackage[hidelinks,pdftitle={Mathis Angerand, CV},pdfauthor={Mathis Angerand}]{hyperref}
+
+\definecolor{accent}{HTML}{0C7191}
+\definecolor{accentred}{HTML}{C83D30}
+\definecolor{accentblue}{HTML}{345995}
+\definecolor{accentgreen}{HTML}{02A483}
+\definecolor{accentyellow}{HTML}{D2B02F}
+\definecolor{accentblack}{HTML}{000000}
+\definecolor{rule}{HTML}{9AA5B1}
+\definecolor{muted}{HTML}{4A5561}
+\colorlet{sectiontint}{accent}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\pagestyle{empty}
+\linespread{1.0}
+
+\titleformat{\section}
+  {\normalfont\large\bfseries\scshape\color{sectiontint}}
+  {}{0em}{}[{\vspace{-2pt}\color{rule}\titlerule[0.6pt]}]
+\titlespacing*{\section}{0pt}{8pt}{3pt}
+\newcommand{\cvsection}[2][accent]{\colorlet{sectiontint}{#1}\section*{#2}}
+
+\newcommand{\datebox}[1]{{\small\bfseries\color{sectiontint}#1}}
+\newcommand{\entry}[3]{%
+  \par\addvspace{3.5pt}%
+  \textbf{#2}\enspace{\color{rule}\textbar}\enspace\textit{#3}\hfill\datebox{#1}%
+  \par\vspace{0.5pt}%
+}
+\newcommand{\entryline}[3]{%
+  \par\addvspace{3.5pt}%
+  \textbf{#2}\enspace{\color{rule}\textbar}\enspace #3\hfill\datebox{#1}\par
+}
+\newcommand{\sub}[1]{{\color{muted}\itshape #1}\par}
+\newsavebox{\ghbox}
+\newcommand{\subgh}[3]{%
+  \sbox{\ghbox}{\footnotesize\href{#2}{\color{sectiontint}\faGithub\ \texttt{#3}}}%
+  \parbox[t]{\dimexpr\linewidth-\wd\ghbox-1.2em}{\leavevmode\itshape\color{muted}#1}%
+  \hfill\usebox{\ghbox}\par
+}
+\newlist{tight}{itemize}{1}
+\setlist[tight]{leftmargin=1.1em, labelsep=0.5em, itemsep=1.5pt, parsep=0pt,
+                topsep=2pt, partopsep=0pt,
+                label=\textcolor{sectiontint}{\scriptsize$\bullet$}}
+
+\begin{document}
+\small
+
+\begin{center}
+  {\fontsize{22}{24}\selectfont\bfseries\color{accentblack} Mathis ANGERAND}\par
+  \vspace{5pt}
+  {\color{muted}%
+   \faEnvelope\ \href{mailto:mathis.angerand@ens.psl.eu}{mathis.angerand@ens.psl.eu}
+   \quad\textperiodcentered\quad
+   \faGlobe\ \href{https://mathisangerand.github.io}{mathisangerand.github.io}
+   \quad\textperiodcentered\quad
+   \faGithub\ \href{https://github.com/mathisangerand}{github.com/mathisangerand}}\par
+\end{center}
+\vspace{-8pt}
+
+\cvsection[accentred]{Education}
+
+\entry{2025--2028}{M.Sc. Cognitive Sciences}{Normalien \textemdash\ ENS Paris--PSL}
+\sub{Applied Mathematics for AI, Cognitive Modelling, Neurosciences.}
+
+\entry{2022--2025}{M.Sc. Natural Sciences (Dipl\^ome d'Ing\'enieur)}{ESPCI Paris--PSL}
+\sub{Specialisation: Deep Learning, Neuroscience \& Imaging, Optical Physics \textemdash\ GPA: {\upshape\bfseries 3.83/4}}
+
+\entry{2020--2022}{CPGE BCPST (Mathematics \& Biology)}{Lyc\'ee Lakanal}
+\sub{Two-year intensive science programme; admitted to ESPCI Paris--PSL through nationwide competitive exams.}
+
+\entry{2017--2020}{Scientific High School Diploma, Mathematics}{Lyc\'ee Notre-Dame des Missions \textemdash\ High Honours}
+
+\cvsection[accentgreen]{Academic Experience}
+
+\entry{2026 \textbar\ 4 months}{Master Internship \textemdash\ NLP / Experimental Psychology}{LSCP, ENS Paris--PSL (FR)}
+\subgh{Evaluating semantic encoders for reports of spontaneous thought.}
+      {https://github.com/mathisangerand/Thought-Encoders_Public}{Thought-Encoders\_Public}
+\begin{tight}
+  \item \textbf{Built an end-to-end Python analysis framework} across three model families \textemdash\ FastText, Sentence-BERT/E5 bi-encoders and Qwen causal LLMs \textemdash\ implementing surprisal scoring and layer-wise hidden-state extraction across model depth.
+  \item \textbf{Designed the evaluation protocol:} cosine-similarity semantic separation scores and custom benchmarks on synthetic ground truth and real experimental data.
+\end{tight}
+
+\entry{2025 \textbar\ 4 months}{Master Thesis \textemdash\ Cognitive Neuroscience}{Donato Lab, Basel University (CH)}
+\subgh{Impact of memory encoding on the dynamics of spatial-code attractors in the mouse hippocampus.}
+      {https://github.com/mathisangerand/MorphExp_Public}{MorphExp\_Public}
+\begin{tight}
+  \item \textbf{Re-engineered an Opexebo-based Python pipeline} for non-square environments to extract place-cell and spatial-code metrics.
+  \item \textbf{Built custom analytics for CA3 attractor dynamics}, combining single-cell, place-cell and population-level analyses.
+\end{tight}
+
+\entry{2024}{Independent Biophysics Research Project}{ESPCI Paris--PSL (FR)}
+\sub{Growth geometry of swimming bacteria in low-density gel media.}
+\begin{tight}
+  \item Cultured \textit{E.~coli} and \textit{P.~fluorescens}; characterised exclusion geometries (CFU, dimensions, conditions, reversibility).
+  \item Tested hereditary transmission of exclusion-zone formation and the effect of nutrient gradients and gel-stiffness constraints.
+\end{tight}
+
+\entry{2023 \textbar\ 2 months}{Biozentrum Summer Research Fellowship}{Donato Lab, Basel University (CH)}
+\sub{Influence of recent experience on the CA3 spatial code in mice.}
+\begin{tight}
+  \item Analysed behavioural and neuronal data with \textbf{DeepLabCut} and \textbf{Opexebo}; \textbf{developed Python tools} for spatial-code analysis; presented at a symposium.
+  \item Ran Miniscope calcium imaging in freely moving mice, histological sectioning and immunostaining; managed the animal cohort (cFC sensitisation, maintenance).
+\end{tight}
+
+\cvsection[accentyellow]{Non-Academic Experience}
+
+\entry{2026}{Volunteer}{REBOND, student association}
+\begin{tight}
+  \item Design and run ``Humans and AI'', a weekly debate workshop on the brain and artificial intelligence for adults with no background in science.
+\end{tight}
+
+\entry{2024}{Clinical Study Manager}{Sysnav (FR)}
+\begin{tight}
+  \item Managed six clinical studies on Angelman Syndrome (four Natural History, two Phase 2 trials) across LATAM, US, CAN, EU and UK.
+  \item Coordinated multi-regional operations, ensured regulatory compliance and drove study progress.
+\end{tight}
+
+\entry{2023--2024}{Co-President}{PC Durable \textemdash\ charitable organisation, ESPCI Paris--PSL (FR)}
+\begin{tight}
+  \item Led an awareness campaign on ecological challenges in engineering careers: roundtable ``Business and Climate: Can We Change Things from the Inside?'', bibliography on corporate sustainability and published debate report.
+  \item Ran a student survey and presented it to ESPCI's industrial relations department; planned the 2024 Green Conferences cycle and an open ecological field excursion in Fontainebleau Forest.
+\end{tight}
+
+\entryline{2022--2026}{Mediator}{\textit{Forum Horizon Chimie} (2022, 2023) \textperiodcentered\ \textit{Cognivence Forum} (2026)}
+\entryline{2020--2026}{Private Teacher}{Mathematics, Biology, Geology, Physics, Chemistry, English}
+
+\cvsection[accentblue]{Skills}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries\raggedright}p{3.85cm}>{\raggedright\arraybackslash}X@{}}
+  AI / Deep Learning     & Causal LLMs, bi-encoders and sentence transformers, transformer embeddings and hidden-state representations, CNNs, FastText, tokenisation analysis, model distillation. \\
+  Programming \& Software & Python, Matlab; ImageJ/Fiji, DeepLabCut, MS Office. \\
+  Languages              & French (native), English (fluent), Swahili (basic). \\
+  Other Interests        & Interplay between ML and cognition \textperiodcentered\ AI Safety \textperiodcentered\ Philosophy of Science \textperiodcentered\ Musician (drums, bass, guitar). \\
+\end{tabularx}
+\end{document}

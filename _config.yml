@@ -1,0 +1,24 @@
+# Settings of the site. After a change here, GitHub rebuilds everything by itself.
+title: Mathis Angerand
+description: Cognitive science at ENS Paris–PSL. Internal representations in brains and in machines.
+url: https://mathisangerand.github.io
+lang: en
+timezone: Europe/Paris
+
+email_user: mathis.angerand        # kept in two parts so that robots do not collect the address
+email_domain: ens.psl.eu
+github_user: mathisangerand
+
+permalink: /blog/:year/:title/
+theme: null
+plugins:
+  - jekyll-feed
+  - jekyll-sitemap
+feed:
+  path: blog/feed.xml
+
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: post, accent: red }
+
+exclude: [README.md, TUTORIAL.md, LICENSE, cv-source]

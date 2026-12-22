@@ -1,0 +1,17 @@
+---
+layout: default
+title: CV
+permalink: /cv/
+accent: teal
+description: Education, research and other experience of Mathis Angerand.
+---
+<h1>CV</h1>
+<p><a class="button" href="{{ '/assets/cv/Mathis_Angerand_CV.pdf' | relative_url }}">Download the PDF</a></p>
+{% for s in site.data.cv %}
+<section>
+  <h2>{{ s.section }}</h2>
+  <dl class="rows">{% for e in s.entries %}
+    <dt>{{ e.when }}</dt><dd>{% if e.what %}<b>{{ e.what }}</b>{% if e.where %}, {{ e.where }}{% endif %}<br>{% endif %}{{ e.text | markdownify | remove: '<p>' | remove: '</p>' }}</dd>{% endfor %}
+  </dl>
+</section>
+{% endfor %}
