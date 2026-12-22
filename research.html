@@ -16,14 +16,13 @@ description: Two projects on internal representations, one on spontaneous though
 <div>
 {% for p in site.data.projects %}
 <article class="project" id="{{ p.id }}">
-  <h2>{{ p.title }}</h2>
+  <h2>{{ p.title }}&nbsp;<a href="{{ p.code }}" title="Code on GitHub" aria-label="Code on GitHub">{% include icon.html name="github" %}</a></h2>
   <div class="about">
     <div>{{ p.text | markdownify }}</div>
     <dl class="facts">
       <dt>When</dt><dd>{{ p.when }}</dd>
       <dt>Where</dt><dd>{{ p.where }}</dd>
       <dt>With</dt><dd>{{ p.with }}</dd>
-      <dt><a class="icon" href="{{ p.code }}" title="Code on GitHub" aria-label="Code on GitHub">{% include icon.html name="github" %}</a></dt><dd><a href="{{ p.code }}">{{ p.code | split: '/' | last }}</a></dd>
     </dl>
   </div>
   <figure class="figure">
