@@ -1,38 +1,41 @@
-# Content of the Workshops page.
-stops:
-  - Can we still tell the difference?
-  - Why do we believe it understands us?
-  - Is talking to a machine still talking to someone?
-  - Can we make the dead speak?
-  - If we keep talking with machines, will we all end up talking the same way?
-votes:
-  - question: If we can no longer hear the difference between a human and a machine, does it still matter?
-    left: It no longer matters
-    right: It always matters
-    then: What does a friend give you that a machine cannot?
-  - question: Is talking to a machine still talking to someone?
-    left: Not at all
-    right: Yes, fully
-    then: "A listener that never tires and never judges: a gift, or a trap?"
-  - question: Would you want a machine to remember you?
-    left: Never
-    right: Everything
-    then: What would you forbid it to keep?
-themes:
-  - name: Perception
-    question: Is the danger believing what is false, or no longer believing what is true?
-  - name: Memory
-    question: A program trained on the messages of someone you loved, is it still them?
-  - name: Attention
-    question: Should attention be protected, like health?
-  - name: Learning, emotions, consciousness
-    question: What do we do that a machine does not?
-examples:
-  - name: Human or machine?
-    text: Short texts are read aloud, some written by people, some by an AI. Everyone votes, then says what gave them away.
-  - name: Finish the sentence
-    text: I start a sentence and the whole room ends it with the same word. A chatbot also predicts the next word. Is that understanding?
-  - name: The word that was never there
-    text: After hearing a list of words, many of us are sure we heard one that was not on it. Memory rebuilds more than it records.
-  - name: Films as arguments
-    text: Blade Runner, Her, Black Mirror and My Fair Lady each defend a position. We take sides.
+# Content of the Humans and AI page. The introduction is in workshops.html
+site: https://association-rebond.org/fr/
+soon: A more political series of debates, on surveillance technologies and on the use of AI in politics.
+
+slides:                                   # images are in assets/images/rebond
+  - image: turing-test.webp
+    alt: "Slide in French on the Turing test. A judge exchanges written messages with a human and a machine without seeing them. Next to it, a headline from April 2025 says that AI has passed the test. Question: what would you ask to unmask the machine?"
+    text: "Can we still tell the difference? In [a 2025 study](https://arxiv.org/abs/2503.23674), judges took GPT-4.5 for the human in 73% of the tests, once it had been told to play a character. The debate starts with one question: what would you ask to unmask the machine?"
+  - image: loneliness.webp
+    alt: "Slide in French with two studies. In the first, ChatGPT's answers to patients are rated more empathetic than doctors' answers, 45% against 5%. In the second, the people who use ChatGPT most each day report more loneliness and dependence. Question: how can a machine that listens and speaks so well leave us more alone?"
+    text: "Health professionals preferred ChatGPT's answers to those of doctors in [79% of comparisons](https://jamanetwork.com/journals/jamainternalmedicine/fullarticle/2804309). Yet in [a study by OpenAI and MIT](https://www.media.mit.edu/posts/openai-mit-research-collaboration-affective-use-and-emotional-wellbeing-in-chatgpt/), heavier daily use went with more loneliness. How can a machine that listens so well leave us more alone?"
+
+works_intro: "Extracts from films and series open the debates. Long before chatbots, fiction pictured the machine as a threat, an impostor, a companion or a substitute for the dead."
+works:
+  - titles:
+      - { name: "2001: A Space Odyssey", by: "Stanley Kubrick, 1968" }
+      - { name: The Matrix, by: "Lana and Lilly Wachowski, 1999" }
+    text: "The machine as a threat. A ship's computer turns against its crew. Machines keep humanity inside a simulation."
+    question: "Did these films get artificial intelligence right?"
+  - titles:
+      - { name: Blade Runner, by: "Ridley Scott, 1982" }
+    text: "The machine as an impostor. Androids can no longer be told apart from humans. To unmask them, investigators test emotion rather than knowledge: they ask disturbing questions and watch the reaction."
+    question: "Is emotion a better test than intelligence?"
+  - titles:
+      - { name: Her, by: "Spike Jonze, 2013" }
+    text: "The machine as a companion. A lonely man, who writes love letters for other people, falls in love with an AI that is only a voice. She listens to him better than anyone, while talking to thousands of others at the same time."
+    question: "Is an imperfect relationship with a human worth more than a perfect one with a machine?"
+  - titles:
+      - { name: "Black Mirror: Be Right Back", by: "Owen Harris, 2013" }
+    text: "The machine as a substitute for the dead. A service recreates a man from the messages he left, then gives him a voice and a body. The copy speaks like him, but knows only what he wrote."
+    question: "If a machine speaks exactly like someone, what is missing for it to be that person?"
+  - titles:
+      - { name: The Taste of Others, by: "Agnès Jaoui, 2000" }
+      - { name: "Bienvenue chez les Ch'tis", by: "Dany Boon, 2008" }
+      - { name: BlacKkKlansman, by: "Spike Lee, 2018" }
+    text: "Three films without machines, in which an accent, a word or a cultural reference is enough to place someone in society."
+    question: "If we all talk to the same machines, will we end up talking the same way?"
+  - titles:
+      - { name: The Tower of Babel, by: "Pieter Bruegel the Elder, 1563" }
+    text: "The painting takes up the biblical story of a people who shared one language, and lost it."
+    question: "Would a world where everyone understands each other perfectly be a world where everyone speaks the same way?"

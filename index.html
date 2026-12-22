@@ -8,22 +8,14 @@ title: Home
     <p>I'm interested in internal representations, in brains and in machines: the map a mouse keeps of a room, or the distance between two passing thoughts.</p>
     <p class="links">{% include email.html %} <a href="https://github.com/{{ site.github_user }}">GitHub</a> <a href="{{ '/assets/cv/Mathis_Angerand_CV.pdf' | relative_url }}">CV (PDF)</a></p>
   </div>
-  <canvas id="drawing" width="1280" height="1000" role="img" aria-label="An animated drawing: one pen line holds five patches of colour and their dots, and a small circle wanders between them. It reacts to the cursor."></canvas>
+  <canvas id="drawing" width="740" height="384" role="img" aria-label="Animated drawing with two maps. Left, hippocampal spatial code: a mouse explores a box, and groups of cells fire at given places. Right, train of thought: the same path goes through groups of related thoughts, such as my last birthday, then chocolate cake. The cursor leads the mouse."></canvas>
 </section>
 
-<section class="split">
-  <div>
-    <h2>Updates</h2>
-    <dl class="rows short">{% for u in site.data.updates %}
-      <dt>{{ u.year }}</dt><dd>{{ u.text | markdownify | remove: '<p>' | remove: '</p>' }}</dd>{% endfor %}
-    </dl>
-  </div>
-  <div class="ochre card">
-    <h2>Humans and AI, up for debate</h2>
-    <p>Every week I run a workshop with the student association REBOND. We take one question about brains and machines, test our intuitions, and argue.</p>
-    <p class="ask">If we can no longer hear the difference between a human and a machine, does it still matter?</p>
-    <p><a href="{{ '/workshops/' | relative_url }}">See what we discuss</a></p>
-  </div>
+<section>
+  <h2>Updates</h2>
+  <dl class="rows short">{% for u in site.data.updates %}
+    <dt>{{ u.year }}</dt><dd>{{ u.text | markdownify | remove: '<p>' | remove: '</p>' }}</dd>{% endfor %}
+  </dl>
 </section>
 {% if site.posts.size > 0 %}
 <section>

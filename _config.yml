@@ -21,4 +21,4 @@ defaults:
   - scope: { path: "", type: posts }
     values: { layout: post, accent: red }
 
-exclude: [README.md, TUTORIAL.md, LICENSE, cv-source]
+exclude: [README.md, LICENSE, cv-source]

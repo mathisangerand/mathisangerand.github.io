@@ -1,5 +1,5 @@
 - { name: Home, url: / }
 - { name: Research, url: /research/ }
-- { name: Workshops, url: /workshops/ }
+- { name: Humans and AI, under: REBOND, url: /humans-and-ai/ }
 - { name: Blog, url: /blog/ }
 - { name: CV, url: /cv/ }

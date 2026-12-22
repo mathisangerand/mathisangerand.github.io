@@ -1,61 +1,36 @@
 ---
 layout: default
-title: Workshops
-permalink: /workshops/
+title: Humans and AI
+permalink: /humans-and-ai/
 accent: ochre
-description: A weekly debate workshop on humans and artificial intelligence, run with the student association REBOND.
+description: Humans and AI, a weekly debate workshop on the brain and artificial intelligence, run with the student association REBOND.
 ---
-{% assign w = site.data.workshop %}
-<h1>Humans and AI, up for debate</h1>
-<p class="lead">Every week I volunteer with the student association REBOND and run a debate workshop on the brain and artificial intelligence. It is for adults, and nobody needs a background in science. I never speak for more than three minutes in a row: the rest belongs to the group.</p>
+<h1>Humans and AI <small>REBOND</small></h1>
 
-<section>
-  <h2>Where would you stand?</h2>
-  <p>Sessions open with a vote. Here are three of our questions. Move the circle to take a position. Nothing is recorded.</p>
-  <div class="votes">{% for v in w.votes %}
-    <fieldset class="vote">
-      <legend>{{ v.question }}</legend>
-      <input type="range" min="0" max="100" value="50" aria-label="{{ v.question | escape }}" aria-valuetext="undecided" data-left="{{ v.left | escape }}" data-right="{{ v.right | escape }}">
-      <div class="ends"><span>{{ v.left }}</span><span>{{ v.right }}</span></div>
-      <p class="then" aria-live="polite" data-then="{{ v.then | escape }}"></p>
-    </fieldset>{% endfor %}
+<p><a href="{{ site.data.workshop.site }}">REBOND</a> is a French association of student volunteers, present in ten cities. Its members give half a day a week to run tutoring, cultural and sports activities, and mentoring.</p>
+
+<p>Within REBOND, I design and run a weekly workshop on the brain and artificial intelligence, for adults who are not specialists. Each session compares what cognitive science knows about human abilities with what current AI systems do, then opens a debate on a question that has no settled answer. Published studies, news and films provide the material.</p>
+
+<p>The goal is for participants to build and defend their own position on a technology that is changing how we work, get information and speak to each other.</p>
+
+<section class="slides">
+  <h2>From the sessions</h2>
+  <p>Two slides from the first session, on language. The workshop is held in French.</p>
+  <div>{% for s in site.data.workshop.slides %}{% assign image = s.image | prepend: '/assets/images/rebond/' | relative_url %}
+    <figure><a href="{{ image }}"><img src="{{ image }}" width="1600" height="900" alt="{{ s.alt | escape }}"></a><figcaption>{{ s.text | markdownify | remove: '<p>' | remove: '</p>' }}</figcaption></figure>{% endfor %}
   </div>
 </section>
 
 <section>
-  <h2>One debate, five stops</h2>
-  <p>The first question above fills a whole session. We cross it through five smaller ones:</p>
-  <ol class="stops">{% for s in w.stops %}
-    <li>{{ s }}</li>{% endfor %}
-  </ol>
-</section>
-
-<section>
-  <h2>What we do</h2>
-  <div class="examples">
-    <div class="grey">
-      <h3>The same grey</h3>
-      <svg viewBox="0 0 360 170" role="img" aria-label="Two grey squares of the same shade, one on a dark ground and one on a light ground"><rect width="180" height="170" fill="#2f2f33"/><rect x="180" width="180" height="170" fill="#e4e4e6"/><rect id="bridge" x="60" y="60" width="240" height="50" fill="#8b8b8f" opacity="0"/><rect x="60" y="60" width="50" height="50" fill="#8b8b8f"/><rect x="250" y="60" width="50" height="50" fill="#8b8b8f"/></svg>
-      <p>Which square is lighter? <button type="button" id="join" aria-pressed="false">Join them</button> <span id="same" aria-live="polite"></span></p>
-    </div>{% for e in w.examples %}
-    <div><h3>{{ e.name }}</h3><p>{{ e.text }}</p></div>{% endfor %}
-  </div>
-</section>
-
-<section>
-  <h2>Other sessions</h2>
-  <dl class="rows">{% for t in w.themes %}
-    <dt>{{ t.name }}</dt><dd>{{ t.question }}</dd>{% endfor %}
+  <h2>Films, series and art</h2>
+  <p>{{ site.data.workshop.works_intro }}</p>
+  <dl class="rows works">{% for w in site.data.workshop.works %}
+    <dt>{% for t in w.titles %}<span><i>{{ t.name | smartify }}</i><small>{{ t.by }}</small></span>{% endfor %}</dt>
+    <dd><p>{{ w.text | smartify }}</p><p><b>{{ w.question | smartify }}</b></p></dd>{% endfor %}
   </dl>
 </section>
-<script>
-document.querySelectorAll('.vote input').forEach(r => r.addEventListener('input', () => {
-  const v = +r.value; r.style.setProperty('--v', v + '%');
-  r.setAttribute('aria-valuetext', v < 40 ? 'closer to: ' + r.dataset.left : v > 60 ? 'closer to: ' + r.dataset.right : 'undecided');
-  const then = r.parentNode.querySelector('.then'); if (!then.textContent) then.textContent = then.dataset.then;
-}));
-document.getElementById('join').addEventListener('click', e => {
-  const on = e.target.getAttribute('aria-pressed') !== 'true'; e.target.setAttribute('aria-pressed', on); e.target.textContent = on ? 'Separate them' : 'Join them';
-  document.getElementById('bridge').style.opacity = on ? 1 : 0; document.getElementById('same').textContent = on ? 'They are the same. We do not record the world, we interpret it.' : '';
-});
-</script>
+
+<section>
+  <h2>Coming soon</h2>
+  <p>{{ site.data.workshop.soon }}</p>
+</section>

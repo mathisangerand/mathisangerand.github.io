@@ -27,7 +27,7 @@
 <header class="top">
   {% if page.url == '/' %}<h1 class="name">{{ site.title }}</h1>{% else %}<p class="name"><a href="{{ '/' | relative_url }}">{{ site.title }}</a></p>{% endif %}
   <nav aria-label="Pages">
-    {% for item in site.data.menu %}<a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% elsif item.url != '/' and page.url contains item.url %} aria-current="true"{% endif %}>{{ item.name }}</a>
+    {% for item in site.data.menu %}<a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% elsif item.url != '/' and page.url contains item.url %} aria-current="true"{% endif %}>{{ item.name }}{% if item.under %}<small>{{ item.under }}</small>{% endif %}</a>
     {% endfor %}
   </nav>
 </header>

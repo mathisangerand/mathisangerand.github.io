@@ -36,7 +36,7 @@
     - when: 2026
       what: Volunteer
       where: REBOND
-      text: I design and run a weekly debate workshop on humans and AI. [What we discuss](/workshops/)
+      text: I design and run Humans and AI, a weekly debate workshop. [About the workshop](/humans-and-ai/)
     - when: 2024
       what: Clinical study manager
       where: Sysnav
