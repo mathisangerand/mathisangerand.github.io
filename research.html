@@ -6,7 +6,7 @@ accent: green
 description: Two projects on internal representations, one on spontaneous thought and one on the map of a room in the mouse hippocampus.
 ---
 <h1>Research</h1>
-<p class="lead">Two projects, one question: how does a brain, or a model, keep the world inside? The drawings show the question each project asks. They are illustrations with invented examples, not results.</p>
+<p class="lead">Two projects, one question: how does a brain, or a model, represent the world? The figures show the methods, with invented examples and no results.</p>
 {% for p in site.data.projects %}
 <article class="project" id="{{ p.id }}">
   <h2>{{ p.title }}</h2>
@@ -19,6 +19,9 @@ description: Two projects on internal representations, one on spontaneous though
       <dt>Code</dt><dd><a href="{{ p.code }}">{{ p.code | split: '/' | last }}</a></dd>
     </dl>
   </div>
-  <div class="figure" tabindex="0" role="group" aria-label="Drawing of the project">{% include {{ p.drawing }} %}</div>
+  <figure class="figure">
+    <div tabindex="0" role="group" aria-label="Method of the project">{% include {{ p.drawing }} %}</div>
+    <figcaption>{{ p.caption | markdownify | remove: '<p>' | remove: '</p>' }}</figcaption>
+  </figure>
 </article>
 {% endfor %}

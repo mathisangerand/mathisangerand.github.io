@@ -1,4 +1,4 @@
-# One entry per project with a public repository. "drawing" is a file in _includes.
+# One entry per project with a public repository. "drawing" is a file in _includes, "caption" the text under it.
 - id: thoughts
   title: How far apart are two thoughts?
   when: 2026, four months
@@ -6,6 +6,7 @@
   with: Python, FastText, sentence embeddings, Qwen and BERT
   code: https://github.com/mathisangerand/Thought-Encoders_Public
   drawing: diagram-thoughts.svg
+  caption: "Three ways to measure how far a report *w<sub>t</sub>* is from the ones before. *x* and *e* are the vectors of a report, *p* is the probability given by the model. The boundary test is also run on the groups that participants make of their own reports. The reports and plots shown are invented."
   text: |
     In a thought-sampling experiment, a beep sounds and people say what was on their mind, in a word or a few words. To follow a mind as it wanders, each report has to become a position in a space of meanings, or a distance to the thought before.
 
@@ -19,9 +20,10 @@
   with: Python, calcium imaging, a modified version of Opexebo
   code: https://github.com/mathisangerand/MorphExp_Public
   drawing: diagram-morph.svg
+  caption: "**a**, The boxes, to scale. The walls keep the same total length. **b**, Path of the mouse and activity of one cell, then its rate map. **c** to **e**, Three comparisons between two boxes A and B. The data shown are invented."
   text: |
     Some cells of the hippocampus fire only when a mouse is at a given place. Together they form a map of the room. But what happens to the map when the room itself changes?
 
-    Here the mouse explores a box whose walls move step by step, from a familiar square to a familiar circle, while a miniature microscope records a region of the hippocampus called CA3. The code compares the maps of these boxes at three levels: which cells take part, where each one fires, and the population as a whole.
+    Here the mouse explores a box whose shape changes in steps between a familiar square and a familiar circle, while a miniature microscope records a region of the hippocampus called CA3. The code compares the maps of these boxes at three levels: which cells take part, where each one fires, and the population as a whole.
 
     The repository holds the analysis code. The recordings are not public.

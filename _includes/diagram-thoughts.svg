@@ -1,41 +1,121 @@
-<svg viewBox="0 0 720 330" role="img" aria-label="Three beeps along a line. At each beep a person reports a thought: rain, wet shoes, call the dentist. Below, three ways to measure how far apart two thoughts are.">
-<path d="M20,128 C120,112 210,144 330,128 S560,112 700,128" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M73,26 h74 q14,0 14,14 v18 q0,14 -14,14 h-23 l-14,18 l-4,-18 h-33 q-14,0 -14,-14 v-18 q0,-14 14,-14 Z" fill="var(--blue)" transform="translate(3 2.5)"/>
-<path d="M73,26 h74 q14,0 14,14 v18 q0,14 -14,14 h-23 l-14,18 l-4,-18 h-33 q-14,0 -14,-14 v-18 q0,-14 14,-14 Z" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="110" y="57" text-anchor="middle" class="mid">rain</text>
-<circle cx="106" cy="126" r="7" fill="var(--red)" stroke="var(--ink)" stroke-width="2"/>
-<path d="M119,118 q6,8 0,16 M126,113 q10,13 0,26" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M276,26 h128 q14,0 14,14 v18 q0,14 -14,14 h-50 l-14,18 l-4,-18 h-60 q-14,0 -14,-14 v-18 q0,-14 14,-14 Z" fill="var(--yellow)" transform="translate(3 2.5)"/>
-<path d="M276,26 h128 q14,0 14,14 v18 q0,14 -14,14 h-50 l-14,18 l-4,-18 h-60 q-14,0 -14,-14 v-18 q0,-14 14,-14 Z" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="340" y="57" text-anchor="middle" class="mid">wet shoes</text>
-<circle cx="336" cy="126" r="7" fill="var(--red)" stroke="var(--ink)" stroke-width="2"/>
-<path d="M349,118 q6,8 0,16 M356,113 q10,13 0,26" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M491,26 h178 q14,0 14,14 v18 q0,14 -14,14 h-75 l-14,18 l-4,-18 h-85 q-14,0 -14,-14 v-18 q0,-14 14,-14 Z" fill="var(--pink)" transform="translate(3 2.5)"/>
-<path d="M491,26 h178 q14,0 14,14 v18 q0,14 -14,14 h-75 l-14,18 l-4,-18 h-85 q-14,0 -14,-14 v-18 q0,-14 14,-14 Z" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="580" y="57" text-anchor="middle" class="mid">call the dentist</text>
-<circle cx="576" cy="126" r="7" fill="var(--red)" stroke="var(--ink)" stroke-width="2"/>
-<path d="M589,118 q6,8 0,16 M596,113 q10,13 0,26" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="225" y="164" text-anchor="middle">how far?</text>
-<text x="460" y="164" text-anchor="middle">how far?</text>
-<path d="M20,206 h196 v106 h-196 Z" fill="var(--soft)" transform="translate(3 2.5)"/>
-<path d="M20,206 h196 v106 h-196 Z" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="58" cy="236" r="8" fill="var(--blue)" stroke="var(--ink)" stroke-width="2"/>
-<circle cx="92" cy="262" r="8" fill="var(--yellow)" stroke="var(--ink)" stroke-width="2"/>
-<circle cx="180" cy="232" r="8" fill="var(--pink)" stroke="var(--ink)" stroke-width="2"/>
-<path d="M65,242 L85,256 M100,259 L173,236" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="118" y="300" text-anchor="middle">one point per word</text>
-<path d="M262,206 h196 v106 h-196 Z" fill="var(--soft)" transform="translate(3 2.5)"/>
-<path d="M262,206 h196 v106 h-196 Z" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M282,232 h56 v24 h-56 Z" fill="var(--yellow)" transform="translate(3 2.5)"/>
-<path d="M282,232 h56 v24 h-56 Z" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M346,244 h30 m-8,-6 l8,6 l-8,6" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="408" cy="244" r="13" fill="var(--yellow)" stroke="var(--ink)" stroke-width="2"/>
-<text x="360" y="300" text-anchor="middle">one point per phrase</text>
-<path d="M504,206 h196 v106 h-196 Z" fill="var(--soft)" transform="translate(3 2.5)"/>
-<path d="M504,206 h196 v106 h-196 Z" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M548,266 a54,46 0 0 1 108,0 Z" fill="var(--paper)" transform="translate(3 2.5)"/>
-<path d="M548,266 a54,46 0 0 1 108,0 Z" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M602,264 L628,234" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="602" cy="265" r="4" fill="var(--ink)"/>
-<text x="602" y="300" text-anchor="middle">surprise at the next one</text>
+<svg viewBox="-1 0 882 372" role="img" aria-label="Method of the project on spontaneous thought"><desc>A series of invented reports is encoded in three ways: word vectors, sentence embeddings and language models. Each gives a measure at report t and has its own test.</desc>
+<text x="0" y="16" class="h" text-anchor="start">Reports</text>
+<text x="186" y="16" class="h" text-anchor="start">Encoder</text>
+<text x="466" y="16" class="h" text-anchor="start">Measure at report <tspan class="i">t</tspan></text>
+<text x="656" y="16" class="h" text-anchor="start">Test</text>
+<path d="M0 26L880 26" fill="none" stroke="#16161a" stroke-width="1.2"/>
+<path d="M186 146L880 146" fill="none" stroke="#d5d9e1" stroke-width="1"/>
+<path d="M186 258L880 258" fill="none" stroke="#d5d9e1" stroke-width="1"/>
+<path d="M0 370L880 370" fill="none" stroke="#16161a" stroke-width="1.2"/>
+<path d="M44 40L44 346" fill="none" stroke="#8b909b" stroke-width="1.2"/>
+<path d="M46.6 340.6L44 346L41.4 340.6" fill="none" stroke="#8b909b" stroke-width="1.2"/>
+<text x="54" y="349" class="n" text-anchor="start">time</text>
+<circle cx="44" cy="60" r="4.5" fill="#6f93cc" stroke="#16161a" stroke-width="1.2"/>
+<text x="32" y="64.5" class="l" text-anchor="end"><tspan class="i">w</tspan><tspan class="s" dy="4">t−3</tspan><tspan dy="-4">&#8203;</tspan></text>
+<text x="57" y="64.5" class="l" text-anchor="start">rain</text>
+<circle cx="44" cy="109" r="4.5" fill="#6f93cc" stroke="#16161a" stroke-width="1.2"/>
+<text x="32" y="113.5" class="l" text-anchor="end"><tspan class="i">w</tspan><tspan class="s" dy="4">t−2</tspan><tspan dy="-4">&#8203;</tspan></text>
+<text x="57" y="113.5" class="l" text-anchor="start">umbrella</text>
+<circle cx="44" cy="158" r="4.5" fill="#6f93cc" stroke="#16161a" stroke-width="1.2"/>
+<text x="32" y="162.5" class="l" text-anchor="end"><tspan class="i">w</tspan><tspan class="s" dy="4">t−1</tspan><tspan dy="-4">&#8203;</tspan></text>
+<text x="57" y="162.5" class="l" text-anchor="start">wet shoes</text>
+<circle cx="44" cy="207" r="4.5" fill="#e0675b" stroke="#16161a" stroke-width="1.2"/>
+<text x="32" y="211.5" class="l" text-anchor="end"><tspan class="i">w</tspan><tspan class="s" dy="4">t</tspan><tspan dy="-4">&#8203;</tspan></text>
+<text x="57" y="211.5" class="l" text-anchor="start">dentist</text>
+<circle cx="44" cy="256" r="4.5" fill="#e0675b" stroke="#16161a" stroke-width="1.2"/>
+<text x="32" y="260.5" class="l" text-anchor="end"><tspan class="i">w</tspan><tspan class="s" dy="4">t+1</tspan><tspan dy="-4">&#8203;</tspan></text>
+<text x="57" y="260.5" class="l" text-anchor="start">toothache</text>
+<circle cx="44" cy="305" r="4.5" fill="#e0675b" stroke="#16161a" stroke-width="1.2"/>
+<text x="32" y="309.5" class="l" text-anchor="end"><tspan class="i">w</tspan><tspan class="s" dy="4">t+2</tspan><tspan dy="-4">&#8203;</tspan></text>
+<text x="57" y="309.5" class="l" text-anchor="start">appointment</text>
+<path d="M57 182.5L80 182.5" fill="none" stroke="#16161a" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="86" y="187" class="n" text-anchor="start">new theme</text>
+<path d="M140 52h6v114h-6" fill="none" stroke="#8b909b" stroke-width="1.2"/>
+<text x="151" y="113.5" class="l" text-anchor="start"><tspan class="i">w</tspan><tspan class="s" dy="4">&lt;t</tspan><tspan dy="-4">&#8203;</tspan></text>
+<text x="278" y="71" class="b" text-anchor="start">Word vectors</text>
+<text x="278" y="91" class="l" text-anchor="start">FastText, 300 dimensions</text>
+<text x="278" y="110" class="n" text-anchor="start">phrase = mean of its words</text>
+<text x="278" y="183" class="b" text-anchor="start">Sentence embeddings</text>
+<text x="278" y="203" class="l" text-anchor="start">MiniLM, MPNet, E5</text>
+<text x="278" y="222" class="n" text-anchor="start">E5 also with the previous reports</text>
+<text x="278" y="295" class="b" text-anchor="start">Language models</text>
+<text x="278" y="315" class="l" text-anchor="start">Qwen (causal), BERT (masked)</text>
+<text x="278" y="334" class="n" text-anchor="start">no vector, a probability</text>
+<path d="M190 122L190 58" fill="none" stroke="#8b909b" stroke-width="1.2"/>
+<path d="M187.4 63.4L190 58L192.6 63.4" fill="none" stroke="#8b909b" stroke-width="1.2"/>
+<path d="M190 122L258 122" fill="none" stroke="#8b909b" stroke-width="1.2"/>
+<path d="M252.6 119.4L258 122L252.6 124.6" fill="none" stroke="#8b909b" stroke-width="1.2"/>
+<path d="M212 72L246 100" fill="none" stroke="#16161a" stroke-width="1.2" stroke-dasharray="4 3"/>
+<path d="M190 122L212 72" fill="none" stroke="#6f93cc" stroke-width="1.4"/>
+<path d="M190 122L246 100" fill="none" stroke="#e0675b" stroke-width="1.4"/>
+<circle cx="212" cy="72" r="4" fill="#6f93cc" stroke="#16161a" stroke-width="1.2"/>
+<circle cx="246" cy="100" r="4" fill="#e0675b" stroke="#16161a" stroke-width="1.2"/>
+<rect x="190" y="182" width="18" height="9" rx="0" fill="#f1bbb5" stroke="#16161a" stroke-width="1.2"/>
+<rect x="190" y="197" width="12" height="9" rx="0" fill="#f1bbb5" stroke="#16161a" stroke-width="1.2"/>
+<rect x="190" y="212" width="16" height="9" rx="0" fill="#f1bbb5" stroke="#16161a" stroke-width="1.2"/>
+<path d="M211 202L219 202" fill="none" stroke="#16161a" stroke-width="1.2"/>
+<path d="M221.0 176.0L240.0 189.0L240.0 215.0L221.0 228.0Z" fill="#f1f4f8" stroke="#16161a" stroke-width="1.2" stroke-linejoin="miter"/>
+<path d="M240 202L250 202" fill="none" stroke="#16161a" stroke-width="1.2"/>
+<path d="M244.6 199.4L250 202L244.6 204.6" fill="none" stroke="#16161a" stroke-width="1.2"/>
+<rect x="253" y="177" width="9" height="10" rx="0" fill="#e3766b" stroke="#16161a" stroke-width="1.2"/>
+<rect x="253" y="187" width="9" height="10" rx="0" fill="#f3c2bd" stroke="#16161a" stroke-width="1.2"/>
+<rect x="253" y="197" width="9" height="10" rx="0" fill="#eb9c94" stroke="#16161a" stroke-width="1.2"/>
+<rect x="253" y="207" width="9" height="10" rx="0" fill="#f9e1de" stroke="#16161a" stroke-width="1.2"/>
+<rect x="253" y="217" width="9" height="10" rx="0" fill="#e6857c" stroke="#16161a" stroke-width="1.2"/>
+<rect x="191" y="298" width="8" height="46" rx="0" fill="#d5d9e1" stroke="#8b909b" stroke-width="1.2"/>
+<rect x="203" y="313" width="8" height="31" rx="0" fill="#d5d9e1" stroke="#8b909b" stroke-width="1.2"/>
+<rect x="215" y="322" width="8" height="22" rx="0" fill="#d5d9e1" stroke="#8b909b" stroke-width="1.2"/>
+<rect x="227" y="332" width="8" height="12" rx="0" fill="#e0675b" stroke="#16161a" stroke-width="1.2"/>
+<rect x="239" y="336" width="8" height="8" rx="0" fill="#d5d9e1" stroke="#8b909b" stroke-width="1.2"/>
+<rect x="251" y="339" width="8" height="5" rx="0" fill="#d5d9e1" stroke="#8b909b" stroke-width="1.2"/>
+<path d="M187 344L264 344" fill="none" stroke="#16161a" stroke-width="1.2"/>
+<text x="231" y="359" class="l" text-anchor="middle"><tspan class="i">w</tspan><tspan class="s" dy="4">t</tspan><tspan dy="-4">&#8203;</tspan></text>
+<text x="466" y="87" class="m" text-anchor="start"><tspan class="i">d</tspan><tspan class="s" dy="4">t</tspan><tspan dy="-4">&#8203;</tspan> = 1 − cos(<tspan class="i">x</tspan><tspan class="s" dy="4">t−1</tspan><tspan dy="-4">&#8203;</tspan>, <tspan class="i">x</tspan><tspan class="s" dy="4">t</tspan><tspan dy="-4">&#8203;</tspan>)</text>
+<text x="466" y="110" class="n" text-anchor="start">or Euclidean distance</text>
+<text x="466" y="199" class="m" text-anchor="start"><tspan class="i">d</tspan><tspan class="s" dy="4">t</tspan><tspan dy="-4">&#8203;</tspan> = 1 − cos(<tspan class="i">e</tspan><tspan class="s" dy="4">t−1</tspan><tspan dy="-4">&#8203;</tspan>, <tspan class="i">e</tspan><tspan class="s" dy="4">t</tspan><tspan dy="-4">&#8203;</tspan>)</text>
+<text x="466" y="222" class="n" text-anchor="start">or Euclidean distance</text>
+<text x="466" y="311" class="m" text-anchor="start"><tspan class="i">s</tspan><tspan class="s" dy="4">t</tspan><tspan dy="-4">&#8203;</tspan> = −log <tspan class="i">p</tspan>(<tspan class="i">w</tspan><tspan class="s" dy="4">t</tspan><tspan dy="-4">&#8203;</tspan> | <tspan class="i">w</tspan><tspan class="s" dy="4">&lt;t</tspan><tspan dy="-4">&#8203;</tspan>)</text>
+<text x="466" y="334" class="n" text-anchor="start">BERT: context on both sides</text>
+<text x="732" y="71" class="b" text-anchor="start">Item by item</text>
+<text x="732" y="91" class="l" text-anchor="start">related vs control words</text>
+<text x="732" y="110" class="n" text-anchor="start">names, acronyms, loanwords</text>
+<text x="732" y="183" class="b" text-anchor="start">Agreement</text>
+<text x="732" y="203" class="l" text-anchor="start">regression on FastText</text>
+<text x="732" y="222" class="n" text-anchor="start">one per series</text>
+<text x="732" y="295" class="b" text-anchor="start">Boundaries</text>
+<text x="732" y="315" class="l" text-anchor="start">100 synthetic series</text>
+<text x="732" y="334" class="n" text-anchor="start">10 themes of 10 reports</text>
+<path d="M686 90L667.206 83.1596" fill="none" stroke="#8b909b" stroke-width="1.2"/>
+<circle cx="667.206" cy="83.1596" r="3.5" fill="#6f93cc" stroke="#16161a" stroke-width="1.2"/>
+<path d="M686 90L684.431 72.0685" fill="none" stroke="#8b909b" stroke-width="1.2"/>
+<circle cx="684.431" cy="72.0685" r="3.5" fill="#6f93cc" stroke="#16161a" stroke-width="1.2"/>
+<path d="M686 90L705.053 79" fill="none" stroke="#8b909b" stroke-width="1.2"/>
+<circle cx="705.053" cy="79" r="3.5" fill="#6f93cc" stroke="#16161a" stroke-width="1.2"/>
+<path d="M686 90L703 119.445" fill="none" stroke="#8b909b" stroke-width="1.2" stroke-dasharray="4 3"/>
+<circle cx="703" cy="119.445" r="3.5" fill="#d5d9e1" stroke="#8b909b" stroke-width="1.2"/>
+<path d="M686 90L670 117.713" fill="none" stroke="#8b909b" stroke-width="1.2" stroke-dasharray="4 3"/>
+<circle cx="670" cy="117.713" r="3.5" fill="#d5d9e1" stroke="#8b909b" stroke-width="1.2"/>
+<circle cx="686" cy="90" r="4.5" fill="#e0675b" stroke="#16161a" stroke-width="1.2"/>
+<path d="M658 234L658 170" fill="none" stroke="#8b909b" stroke-width="1.2"/>
+<path d="M655.4 175.4L658 170L660.6 175.4" fill="none" stroke="#8b909b" stroke-width="1.2"/>
+<path d="M658 234L722 234" fill="none" stroke="#8b909b" stroke-width="1.2"/>
+<path d="M716.6 231.4L722 234L716.6 236.6" fill="none" stroke="#8b909b" stroke-width="1.2"/>
+<circle cx="666" cy="224.395" r="2.2" fill="#6f93cc" stroke="#6f93cc" stroke-width="0"/>
+<circle cx="670.6" cy="223.576" r="2.2" fill="#6f93cc" stroke="#6f93cc" stroke-width="0"/>
+<circle cx="675.2" cy="221.055" r="2.2" fill="#6f93cc" stroke="#6f93cc" stroke-width="0"/>
+<circle cx="679.8" cy="220.974" r="2.2" fill="#6f93cc" stroke="#6f93cc" stroke-width="0"/>
+<circle cx="684.4" cy="211.797" r="2.2" fill="#6f93cc" stroke="#6f93cc" stroke-width="0"/>
+<circle cx="689" cy="212.63" r="2.2" fill="#6f93cc" stroke="#6f93cc" stroke-width="0"/>
+<circle cx="693.6" cy="185.494" r="2.2" fill="#6f93cc" stroke="#6f93cc" stroke-width="0"/>
+<circle cx="698.2" cy="192.936" r="2.2" fill="#6f93cc" stroke="#6f93cc" stroke-width="0"/>
+<circle cx="702.8" cy="201.447" r="2.2" fill="#6f93cc" stroke="#6f93cc" stroke-width="0"/>
+<circle cx="707.4" cy="189.883" r="2.2" fill="#6f93cc" stroke="#6f93cc" stroke-width="0"/>
+<circle cx="712" cy="192.523" r="2.2" fill="#6f93cc" stroke="#6f93cc" stroke-width="0"/>
+<path d="M662 226L714 181" fill="none" stroke="#16161a" stroke-width="1.2"/>
+<path d="M676.9 284L676.9 340" fill="none" stroke="#16161a" stroke-width="1.2" stroke-dasharray="4 3"/>
+<path d="M697.9 284L697.9 340" fill="none" stroke="#16161a" stroke-width="1.2" stroke-dasharray="4 3"/>
+<rect x="656" y="343" width="20.9" height="6" rx="0" fill="#a1b9de" stroke="#16161a" stroke-width="1.2"/>
+<rect x="676.9" y="343" width="21" height="6" rx="0" fill="#eb9c94" stroke="#16161a" stroke-width="1.2"/>
+<rect x="697.9" y="343" width="23.1" height="6" rx="0" fill="#8bd6c4" stroke="#16161a" stroke-width="1.2"/>
+<path d="M658.0 323.8L662.2 315.9L666.4 320.4L670.6 314.3L674.8 313.7L679.0 328.3L683.2 329.7L687.4 308.2L691.6 323.3L695.8 323.9L700.0 304.1L704.2 317.8L708.4 308.3L712.6 317.6L716.8 313.4L721.0 326.1" fill="none" stroke="#8b909b" stroke-width="1.4"/>
 </svg>

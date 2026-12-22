@@ -14,8 +14,8 @@
   ];
   const BEEP = 2.6, KEEP = 26, LIFE = 22;                       // seconds: between two thoughts, of path shown, before a group of thoughts fades
   const INK = '#16161a', SHELL = '#eceff4', FUR = '#f3f2f1';
-  const WIDE = { W: 740, H: 384, box: { x: 172, y: 214, r: 140 }, mind: { x: 548, y: 216, w: 182, h: 152 }, titles: [[172, 24], [548, 24]] };
-  const TALL = { W: 370, H: 742, box: { x: 185, y: 196, r: 134 }, mind: { x: 185, y: 574, w: 172, h: 150 }, titles: [[185, 24], [185, 398]] };   // on a phone, one above the other
+  const WIDE = { title: 24, word: 21, W: 740, H: 384, box: { x: 172, y: 214, r: 140 }, mind: { x: 548, y: 216, w: 182, h: 152 }, titles: [[172, 24], [548, 24]] };
+  const TALL = { title: 18, word: 16, W: 370, H: 742, box: { x: 185, y: 196, r: 134 }, mind: { x: 185, y: 574, w: 172, h: 150 }, titles: [[185, 24], [185, 398]] };   // on a phone, one above the other
   const TAU = Math.PI * 2, R = Math.random, clamp = (x, a, b) => Math.max(a, Math.min(b, x)), gauss = () => Math.sqrt(-2 * Math.log(1 - R())) * Math.cos(TAU * R());
   const norm = (x, y, n) => Math.pow(Math.pow(Math.abs(x), n) + Math.pow(Math.abs(y), n), 1 / n), turn = a => Math.atan2(Math.sin(a), Math.cos(a));
 
@@ -75,7 +75,7 @@
     }
     function draw() {
       g.setTransform(cv.width / L.W, 0, 0, cv.height / L.H, 0, 0); g.clearRect(0, 0, L.W, L.H); g.lineJoin = g.lineCap = 'round'; g.textAlign = 'center';
-      TITLES.forEach((s, i) => text(s, ...L.titles[i], 24, 1));
+      TITLES.forEach((s, i) => text(s, ...L.titles[i], L.title, 1));
       // the room
       const r = L.box.r, floor = wall(r); g.strokeStyle = INK; g.lineWidth = 1.5; g.fillStyle = SHELL; [wall(r + 10, 11), wall(r + 8)].forEach(p => { g.fill(p); g.stroke(p); });
       g.fillStyle = '#fff'; g.fill(floor); g.save(); g.clip(floor);
@@ -87,7 +87,7 @@
       THEMES.forEach((p, k) => {
         const said = S.said[k], [x, y] = mind(p.x, p.y); if (!said.length) return;
         const fade = clamp((LIFE - S.t + said[said.length - 1][1]) / 3, 0, 1);
-        said.forEach(([w, t], i) => text(w, x, y - 16 + i * 23, 21, fade * clamp((S.t - t) * 2.5, 0, 1) * (k === S.last && i === said.length - 1 ? 1 : .7)));
+        said.forEach(([w, t], i) => text(w, x, y + (i - .7) * L.word * 1.1, L.word, fade * clamp((S.t - t) * 2.5, 0, 1) * (k === S.last && i === said.length - 1 ? 1 : .7)));
       });
     }
 
