@@ -12,7 +12,7 @@
 <meta property="og:description" content="{{ about | strip_html | escape }}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{{ page.url | absolute_url }}">
-<meta property="og:image" content="{{ '/assets/share.png' | absolute_url }}">
+<meta property="og:image" content="{{ page.image | default: '/assets/share.png' | absolute_url }}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}?v={{ site.time | date: '%s' }}" type="image/svg+xml">
 <link rel="preload" href="{{ '/assets/fonts/crimson-text-latin-400-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>

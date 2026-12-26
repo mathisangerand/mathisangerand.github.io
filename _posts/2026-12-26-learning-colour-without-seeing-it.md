@@ -8,6 +8,7 @@ summary: >-
   It introduces the question behind ColourBench, my project on how language models represent colour, which a later post will present in full.
 scheme: /assets/images/colour/scheme.svg
 scheme_alt: Four drawings in a loop. People see a wheel of colours and write sentences with colour words. A model reads them, then rates how similar colours are, which gives a map of eight colour words with a question mark in the middle. A dashed arrow between this map and the wheel asks whether they are the same.
+image: /assets/images/colour/share.png
 pdf: /assets/pdf/learning-colour-without-seeing-it.pdf
 math: true
 ---
