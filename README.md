@@ -14,6 +14,6 @@ Source of [mathisangerand.github.io](https://mathisangerand.github.io), built by
 | Colours and layout | `assets/style.css` |
 | The drawing and its thoughts | first lines of `assets/drawing.js`, titles and their links in `index.html` |
 | Symbols of the links (email, GitHub, RSS, download) | `_includes/icon.html` |
-| A new post | a file named `YEAR-MONTH-DAY-title.md` in `_posts/`, starting from `_drafts/example-post.md`. The blog page shows its title, date, `summary` (three sentences at most) and `scheme` (a drawing, optional). The `tags` are shown as keywords under the title of the post. The plan on the left is made from the `##` titles |
+| A new post | a file named `YEAR-MONTH-DAY-title.md` in `_posts/`, starting from `_drafts/example-post.md`. The blog page shows its title, date, `summary` (three sentences at most) and `scheme` (a drawing, optional). A `pdf` (its path, optional) adds a download button. The `tags` are shown as keywords under the title of the post. The plan on the left is made from the `##` titles |
 
 Code under the MIT licence (see `LICENSE`). The symbols are from [Octicons](https://github.com/primer/octicons) (MIT). The REBOND logo belongs to the association. Crimson Text is under the SIL Open Font License (see `assets/fonts/`).

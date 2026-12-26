@@ -13,6 +13,7 @@ layout: default
 <article class="post">
   <h1>{{ page.title }}</h1>
   <p class="meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %B %Y" }}</time>{% if page.tags.size > 0 %}<span><b>Keywords:</b> {{ page.tags | join: ", " }}</span>{% endif %}</p>
+  {% if page.pdf %}<p class="get"><a class="button" href="{{ page.pdf | relative_url }}" download>{% include icon.html name="download" %}Download the PDF</a></p>{% endif %}
   {{ content }}
 </article>
 </div>

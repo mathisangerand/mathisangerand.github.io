@@ -1,13 +1,14 @@
 ---
 title: Learning Colour Without Seeing It
 description: What can a language model learn about colour from text alone? A commentary on Marjieh et al. (2024), and the question behind ColourBench.
-tags: [colour, language models, machine psychology]
+tags: [colour perception, colour naming, large language models, similarity judgments, representational geometry]
 summary: >-
   A language model trained only on text can learn about colour without ever seeing it.
   Starting from Marjieh et al. (2024), this post asks what the similarity judgments of language models tell us about language, and about the models themselves.
   It introduces the question behind ColourBench, my project on how language models represent colour, which a later post will present in full.
 scheme: /assets/images/colour/scheme.svg
 scheme_alt: Four drawings in a loop. People see a wheel of colours and write sentences with colour words. A model reads them, then rates how similar colours are, which gives a map of eight colour words with a question mark in the middle. A dashed arrow between this map and the wheel asks whether they are the same.
+pdf: /assets/pdf/learning-colour-without-seeing-it.pdf
 math: true
 ---
 
@@ -88,6 +89,8 @@ A final score from 0 to 100 sums up how well a model agrees with people on colou
 <div tabindex="0" role="group" aria-label="Figure 4"><img src="{{ '/assets/images/colour/figure-4.svg' | relative_url }}" width="840" height="931" alt="A pastel rainbow frame under the ColourBench logo. a, A question about two colours, written as hex codes, RGB values or names, gives a table of ratings, then a colour map. b, Colours that keep their place across three wordings, and colours that do not. c, A square grid for the code, a smooth colour wheel for a colour formula, and a disc of flat areas for colour words. d, The dots of a model inside the matching circles of people, or inside the wrong ones. e, Example scores. Closeness to people, where an unstable map counts as 0, gives 38 points out of 50. Colour words, a test with three tasks, gives 24 out of 50. The task shown asks which word fits the code #8b4513, and the right answer is brown. Together they make a final score of 62 out of 100"></div>
 <figcaption><b>Figure 4. How ColourBench works.</b> <b>a</b>, The model reads two colours as codes or names and rates how different they look. The ratings of all pairs, without each colour’s average, form its colour map, drawn here in two dimensions. <b>b</b>, The map is stable if different wordings of the question give the same map. Each colour has one dot per wording. <b>c</b>, The map is compared with three kinds of geometry: the code, colour formulas and colour words. <b>d</b>, The map is compared with the ratings of 426 people (<a href="#ref-kawakita-2025">Kawakita et al., 2025</a>) and with a calculator that only uses RGB values. Large circles show where people place the colours, and dots where the model does. <b>e</b>, The final score combines the closeness to people with a separate test of colour words, in which the model matches codes with words such as “brown”. The question is simplified, and the ratings and maps shown are invented. The scores in e are an invented example.</figcaption>
 </figure>
+
+**AI disclosure:** Claude Opus 5.6 (Anthropic) was used to make the figures, and to help with the final writing of the text. The author manually checked all the data used in the plots and recomputed the values re-used from papers.
 
 ## References
 
