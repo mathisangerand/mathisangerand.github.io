@@ -1,5 +1,7 @@
 # The list on the home page, most recent first. You can use links: [text](address)
 - year: 2026
+  text: "First blog post ! [Learning Colour Without Seeing It](learning-colour-without-seeing-it/)"
+- year: 2026
   text: "Running [Humans and AI](/humans-and-ai/), a weekly debate workshop, with REBOND."
 - year: 2026
   text: "Internship at the LSCP, ENS Paris–PSL, on [measuring spontaneous thought](/research/#thoughts)."
