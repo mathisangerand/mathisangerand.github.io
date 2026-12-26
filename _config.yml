@@ -19,6 +19,6 @@ feed:
 
 defaults:
   - scope: { path: "", type: posts }
-    values: { layout: post, accent: red }
+    values: { layout: post, accent: green, wide: true }
 
 exclude: [README.md, LICENSE, cv-source]

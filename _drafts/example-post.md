@@ -1,6 +1,9 @@
 ---
 title: Example post
 tags: [notes]
+summary: Three sentences at most, shown on the blog page.
+# scheme: /assets/images/my-drawing.svg      # optional drawing for the blog page, shown on the left, 440 by 412
+# scheme_alt: What the drawing shows
 math: true
 ---
 

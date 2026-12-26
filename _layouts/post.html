@@ -1,9 +1,31 @@
 ---
 layout: default
 ---
+{%- comment %} the plan is made from the section titles (## in Markdown) {% endcomment -%}
+{% assign sections = content | split: '<h2 id="' %}
+<div class="reading">
+<div class="summary">
+  <p class="back"><a href="{{ '/blog/' | relative_url }}">All posts</a></p>
+  {% if sections.size > 1 %}<nav aria-label="Sections">{% for s in sections offset: 1 %}
+    <a href="#{{ s | split: '"' | first }}">{{ s | split: '</h2>' | first | split: '">' | last | strip_html }}</a>{% endfor %}
+  </nav>{% endif %}
+</div>
 <article class="post">
   <h1>{{ page.title }}</h1>
-  <p class="meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %B %Y" }}</time>{% if page.tags.size > 0 %}, {{ page.tags | join: ", " }}{% endif %}</p>
+  <p class="meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %B %Y" }}</time>{% if page.tags.size > 0 %}<span><b>Keywords:</b> {{ page.tags | join: ", " }}</span>{% endif %}</p>
   {{ content }}
-  <p class="back"><a href="{{ '/blog/' | relative_url }}">All posts</a></p>
 </article>
+</div>
+<script>
+// marks, in the plan, the section being read
+(function () {
+  const links = [...document.querySelectorAll('.reading .summary nav a')], titles = links.map(a => document.getElementById(decodeURIComponent(a.hash.slice(1))));
+  if (!links.length) return;
+  const mark = () => {
+    const end = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+    let k = -1; titles.forEach((t, i) => { if (t.getBoundingClientRect().top < innerHeight * .3) k = i; }); if (end) k = titles.length - 1;
+    links.forEach((a, i) => i === k ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+  };
+  addEventListener('scroll', mark, { passive: true }); addEventListener('resize', mark); mark();
+})();
+</script>
