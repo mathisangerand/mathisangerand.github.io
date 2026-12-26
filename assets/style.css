@@ -56,6 +56,13 @@ nav img { width: 18px; height: 18px; margin-left: 5px; vertical-align: -3px; }
 .rows dt { color: var(--accent); } .rows dd { margin: 0; max-width: 64ch; text-wrap: pretty; }
 .posts { list-style: none; margin: 0; padding: 0; } .posts li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 20px; padding: 10px 0; border-bottom: 1.5px solid var(--soft); }
 
+/* rainbow: title of the colour post on the home page. Every 2.5 s a hola crosses the black letters. Each letter takes its own soft hue (--c) while it jumps */
+.rainbow { color: var(--ink); text-decoration: none; } .rainbow span { display: inline-block; white-space: nowrap; }
+.rainbow i { display: inline-block; font-style: normal; animation: hola 2.5s infinite; animation-delay: calc(var(--n) * .04s - 2.5s); }
+.rainbow:hover i, .rainbow:focus-visible i { animation-play-state: paused; } .rainbow:hover i { text-decoration: underline; text-decoration-thickness: 1px; }
+@keyframes hola { 0% { transform: none; color: var(--ink); animation-timing-function: ease-out; } 10% { transform: translateY(-6px); color: var(--c); animation-timing-function: ease-in-out; } 24%, 100% { transform: none; color: var(--ink); } }
+@media (prefers-reduced-motion: reduce) { .rainbow i { animation: none; } }
+
 /* research: summary on the left, one block per project on the right */
 .wide { max-width: 1140px; }
 .research { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 56px; align-items: start; }
@@ -101,4 +108,4 @@ button:hover, .button:hover { background: var(--soft); }
   .hero, .about, .slides div { grid-template-columns: minmax(0, 1fr); } .hero { gap: 28px; } .maps { max-width: 100%; } .project h2 { margin-right: -16px; }
 }
 @media (max-width: 560px) { nav { gap: 2px 16px; } .maps { width: 300px; margin: 0 auto; } .rows:not(.short) { grid-template-columns: minmax(0, 1fr); gap: 0; } .rows:not(.short) dd { margin-bottom: 16px; } .works dd { margin-top: 6px; } }
-@media print { nav, footer, .reading .summary, .maps, .button { display: none; } body { padding: 0; font-size: 12pt; } }
+@media print { nav, footer, .reading .summary, .maps, .button { display: none; } body { padding: 0; font-size: 12pt; } .rainbow i { animation: none; } }
