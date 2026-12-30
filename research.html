@@ -17,13 +17,14 @@ description: Two projects on internal representations, one on spontaneous though
 {% for p in site.data.projects %}
 <article class="project" id="{{ p.id }}">
   <h2>{{ p.title }}&nbsp;<a href="{{ p.code }}" title="Code on GitHub" aria-label="Code on GitHub">{% include icon.html name="github" %}</a></h2>
+  <dl class="facts">
+    <div><dt>When</dt><dd>{{ p.when }}</dd></div>
+    <div><dt>Where</dt><dd>{{ p.where }}</dd></div>
+    <div><dt>With</dt><dd>{{ p.with }}</dd></div>
+  </dl>
   <div class="about">
     <div>{{ p.text | markdownify }}</div>
-    <dl class="facts">
-      <dt>When</dt><dd>{{ p.when }}</dd>
-      <dt>Where</dt><dd>{{ p.where }}</dd>
-      <dt>With</dt><dd>{{ p.with }}</dd>
-    </dl>
+    <canvas class="project-map" id="{{ p.map }}" width="440" height="412" role="img" aria-label="{{ p.map_alt | escape }}"></canvas>
   </div>
   <figure class="figure">
     <div tabindex="0" role="group" aria-label="Method of the project">{% include {{ p.drawing }} %}</div>
@@ -45,3 +46,5 @@ description: Two projects on internal representations, one on spontaneous though
   addEventListener('scroll', mark, { passive: true }); addEventListener('resize', mark); mark();
 })();
 </script>
+<script src="{{ '/assets/drawing.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script>Drawing(document.getElementById('room'), document.getElementById('mind'));</script>

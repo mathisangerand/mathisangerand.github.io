@@ -1,28 +1,26 @@
-/* drawing.js: the drawing on the home page. Plain canvas, no library. The two titles are links, in index.html.
-   Left: a mouse explores a box. Each patch is the place where one group of cells fires, each dot is a spike.
-   Right: the same path in a space of thoughts, where neighbouring thoughts are related.
+/* drawing.js: the two animated drawings of the projects. Plain canvas, no library. Drawing(room, mind) takes the two canvases.
+   Room: a mouse explores a box. Each patch is the place where one group of cells fires, each dot is a spike.
+   Mind: the same path in a space of thoughts, where neighbouring thoughts are related.
    At regular beeps, as in a thought-sampling experiment, the current thought is written down. The thoughts are invented. */
 (function () {
-  // c: colour, x y r: place and size of the patch in the box, w: thoughts, in the order they come to mind
+  // c d: the two colours of the patch, x y r: place and size of the patch in the box, w: thoughts, in the order they come to mind
   const THEMES = [
-    { c: '#6f93cc', x: -.5, y: -.5, r: .4, w: [['my last birthday', 'chocolate cake', 'the candles'], ['a surprise party', 'old friends', 'dancing']] },
-    { c: '#e0675b', x: .5, y: -.44, r: .36, w: [['dinner tonight', 'too much garlic', 'tomato sauce'], ['the market', 'ripe peaches', 'fresh bread']] },
-    { c: '#ecc94b', x: .04, y: .04, r: .32, w: [['the exam tomorrow', 'chapter four', 'strong coffee'], ['the library', 'one more page', 'so tired']] },
-    { c: '#4cc0a4', x: -.5, y: .52, r: .38, w: [['going to the sea', 'cold water', 'salt on my skin'], ['the ferry', 'seagulls', 'sunburn']] },
-    { c: '#f0a5a2', x: .54, y: .5, r: .36, w: [['that song again', 'the chorus', 'humming'], ['guitar practice', 'sore fingers', 'a wrong note']] }
+    { c: '#6f93cc', d: '#b49be0', x: -.5, y: -.5, r: .4, w: [['my last birthday', 'chocolate cake', 'the candles'], ['a surprise party', 'old friends', 'dancing']] },
+    { c: '#e0675b', d: '#f2b05e', x: .5, y: -.44, r: .36, w: [['dinner tonight', 'too much garlic', 'tomato sauce'], ['the market', 'ripe peaches', 'fresh bread']] },
+    { c: '#ecc94b', d: '#a9d08a', x: .04, y: .04, r: .32, w: [['the exam tomorrow', 'chapter four', 'strong coffee'], ['the library', 'one more page', 'so tired']] },
+    { c: '#4cc0a4', d: '#7cc0ea', x: -.5, y: .52, r: .38, w: [['going to the sea', 'cold water', 'salt on my skin'], ['the ferry', 'seagulls', 'sunburn']] },
+    { c: '#f0a5a2', d: '#c79be0', x: .54, y: .5, r: .36, w: [['that song again', 'the chorus', 'humming'], ['guitar practice', 'sore fingers', 'a wrong note']] }
   ];
   const BEEP = 2.6, KEEP = 26, LIFE = 22;                       // seconds: between two thoughts, of path shown, before a group of thoughts fades
   const INK = '#16161a', SHELL = '#eceff4', FUR = '#f3f2f1';
-  const WIDE = { word: 24, W: 740, H: 384, box: { x: 172, y: 214, r: 140 }, mind: { x: 548, y: 216, w: 182, h: 152 }, titles: [[172, 0], [548, 0]] };
-  const TALL = { word: 17, W: 370, H: 742, box: { x: 185, y: 196, r: 134 }, mind: { x: 185, y: 574, w: 172, h: 150 }, titles: [[185, 0], [185, 374]] };   // on a phone, one above the other
+  const L = { W: 440, H: 412, box: { x: 220, y: 200, r: 158 }, mind: { x: 220, y: 206, w: 196, h: 162 }, word: 22 };        // the same size as the drawing of a blog post
   const TAU = Math.PI * 2, R = Math.random, clamp = (x, a, b) => Math.max(a, Math.min(b, x)), gauss = () => Math.sqrt(-2 * Math.log(1 - R())) * Math.cos(TAU * R());
   const norm = (x, y, n) => Math.pow(Math.pow(Math.abs(x), n) + Math.pow(Math.abs(y), n), 1 / n), turn = a => Math.atan2(Math.sin(a), Math.cos(a));
 
-  window.Drawing = function (cv) {
-    const titles = cv.parentElement.querySelectorAll('a');
-    const g = cv.getContext('2d'), still = matchMedia('(prefers-reduced-motion: reduce)');
+  window.Drawing = function (cvRoom, cvMind) {
+    const both = [cvRoom, cvMind], still = matchMedia('(prefers-reduced-motion: reduce)');
     const S = { t: 0, n: 12, x: -.4, y: -.4, h: .6, sp: .3, a: 0, k: 0, stay: 8, gx: -.4, gy: -.4, turn: 0, beep: 1.2, last: -1, trail: [], spikes: [], rings: [], glow: THEMES.map(() => 0), train: THEMES.map(() => -1), said: THEMES.map(() => []) };
-    let L = WIDE, aim = null;
+    let g, aim = null;
     const room = (x, y) => [L.box.x + x * L.box.r, L.box.y + y * L.box.r];
     const mind = (x, y) => { const a = 1.62 + .22 * Math.sin(x * 1.5 + .4), c = Math.cos(a), s = Math.sin(a); return [L.mind.x + (x * c - y * s) * L.mind.w, L.mind.y + (x * s + y * c) * L.mind.h]; };   // the same places, arranged differently
 
@@ -63,7 +61,8 @@
 
     const wall = (r, down) => { const p = new Path2D(); for (let i = 0; i <= 200; i++) { const c = Math.cos(i / 200 * TAU), s = Math.sin(i / 200 * TAU), k = r / norm(c, s, S.n); p.lineTo(L.box.x + c * k, L.box.y + s * k + (down || 0)); } p.closePath(); return p; };
     const disc = (x, y, r, fill, line) => { g.beginPath(); g.arc(x, y, r, 0, TAU); if (fill) { g.fillStyle = fill; g.fill(); } if (line) { g.strokeStyle = INK; g.lineWidth = line; g.stroke(); } };
-    const patch = (x, y, r, c, a) => { [[1, .13], [.68, .19], [.36, .28]].forEach(([k, o]) => { g.globalAlpha = o * a; disc(x, y, r * k, c); }); g.globalAlpha = 1; };
+    // three rings, each running from one colour to the other and back, turned a little more than the ring around it
+    const patch = (x, y, r, p, a) => { [[1, .17], [.68, .26], [.36, .4]].forEach(([k, o], i) => { let f = p.c; if (g.createConicGradient) { f = g.createConicGradient(i * 1.9 + p.x * 3 + S.t * .12, x, y); [p.c, p.d, p.c].forEach((c, j) => f.addColorStop(j / 2, c)); } g.globalAlpha = Math.min(1, o * a); disc(x, y, r * k, f); }); g.globalAlpha = 1; };
     const path = (map, a) => { g.globalAlpha = a; g.strokeStyle = INK; g.lineWidth = 1; g.beginPath(); S.trail.forEach(q => g.lineTo(...map(q[0], q[1]))); g.stroke(); g.globalAlpha = 1; };
     const rings = map => { S.rings.forEach(r => { const u = S.t - r[2]; g.globalAlpha = .7 * (1 - u / 1.2); disc(...map(r[0], r[1]), 6 + u * 36, null, 1.1); }); g.globalAlpha = 1; };
     const text = (s, x, y, size, a) => { g.globalAlpha = a; g.font = size + 'px "Crimson Text", Georgia, serif'; g.strokeStyle = 'rgba(255,255,255,.85)'; g.lineWidth = 4; g.strokeText(s, x, y); g.fillStyle = INK; g.fillText(s, x, y); g.globalAlpha = 1; };
@@ -73,16 +72,18 @@
       g.strokeStyle = INK; g.lineWidth = 2; g.beginPath(); g.moveTo(-21, 0); g.bezierCurveTo(-38, w, -48, -w * 2, -64, w * 1.4); g.stroke();
       g.fillStyle = FUR; g.fill(b); g.stroke(b); [-12, 12].forEach(y => disc(10, y, 7, '#e4dfdd', 2)); g.restore();
     }
+    const start = cv => { g = cv.getContext('2d'); g.setTransform(cv.width / L.W, 0, 0, cv.height / L.H, 0, 0); g.clearRect(0, 0, L.W, L.H); g.lineJoin = g.lineCap = 'round'; g.textAlign = 'center'; };
     function draw() {
-      g.setTransform(cv.width / L.W, 0, 0, cv.height / L.H, 0, 0); g.clearRect(0, 0, L.W, L.H); g.lineJoin = g.lineCap = 'round'; g.textAlign = 'center';
       // the room
+      start(cvRoom);
       const r = L.box.r, floor = wall(r); g.strokeStyle = INK; g.lineWidth = 1.5; g.fillStyle = SHELL; [wall(r + 10, 11), wall(r + 8)].forEach(p => { g.fill(p); g.stroke(p); });
       g.fillStyle = '#fff'; g.fill(floor); g.save(); g.clip(floor);
-      THEMES.forEach((p, k) => patch(...room(p.x, p.y), p.r * r, p.c, .85 + .6 * S.glow[k])); path(room, .9);
+      THEMES.forEach((p, k) => patch(...room(p.x, p.y), p.r * r, p, .85 + .6 * S.glow[k])); path(room, .9);
       S.spikes.forEach(q => { g.globalAlpha = clamp((KEEP + 6 - S.t + q[3]) / 8, 0, 1); disc(...room(q[0], q[1]), 2.8, THEMES[q[2]].c, .8); }); g.globalAlpha = 1;
       g.restore(); g.strokeStyle = INK; g.lineWidth = 1.5; g.stroke(floor); rings(room); mouse(.6);
       // the thoughts
-      THEMES.forEach((p, k) => patch(...mind(p.x, p.y), 60 + 6 * S.glow[k], p.c, .85 + .6 * S.glow[k])); path(mind, .35); rings(mind); disc(...mind(S.x, S.y), 5, '#fff', 1.8);
+      start(cvMind);
+      THEMES.forEach((p, k) => patch(...mind(p.x, p.y), 66 + 6 * S.glow[k], p, .85 + .6 * S.glow[k])); path(mind, .35); rings(mind); disc(...mind(S.x, S.y), 5, '#fff', 1.8);
       THEMES.forEach((p, k) => {
         const said = S.said[k], [x, y] = mind(p.x, p.y); if (!said.length) return;
         const fade = clamp((LIFE - S.t + said[said.length - 1][1]) / 3, 0, 1);
@@ -90,22 +91,23 @@
       });
     }
 
-    const size = () => { const w = Math.round(cv.clientWidth * Math.min(2, devicePixelRatio || 1)); if (!w || cv.width === w) return; L = cv.clientWidth < 380 ? TALL : WIDE; cv.style.aspectRatio = L.W + ' / ' + L.H; titles.forEach((a, i) => { a.style.left = L.titles[i][0] / L.W * 100 + '%'; a.style.top = L.titles[i][1] / L.H * 100 + '%'; }); cv.width = w; cv.height = Math.round(w * L.H / L.W); return true; };
+    const size = () => { let fresh = false; both.forEach(cv => { const w = Math.round(cv.clientWidth * Math.min(2, devicePixelRatio || 1)); if (!w || cv.width === w) return; L.word = clamp(16 * L.W / cv.clientWidth, 20, 27); cv.width = w; cv.height = Math.round(w * L.H / L.W); fresh = true; }); return fresh; };
     // the cursor leads the mouse, from either side
-    cv.addEventListener('pointermove', e => {
-      const b = cv.getBoundingClientRect(), x = (e.clientX - b.left) / b.width * L.W, y = (e.clientY - b.top) / b.height * L.H, u = (x - L.box.x) / L.box.r, v = (y - L.box.y) / L.box.r;
-      aim = null; if (Math.max(Math.abs(u), Math.abs(v)) < 1.05) { aim = [u, v]; return; }
-      let best = 30; for (let i = -9; i <= 9; i++) for (let j = -9; j <= 9; j++) { const m = mind(i / 10, j / 10), d = Math.hypot(m[0] - x, m[1] - y); if (d < best) { best = d; aim = [i / 10, j / 10]; } }
+    const at = (cv, e) => { const b = cv.getBoundingClientRect(); return [(e.clientX - b.left) / b.width * L.W, (e.clientY - b.top) / b.height * L.H]; };
+    cvRoom.addEventListener('pointermove', e => { const [x, y] = at(cvRoom, e), u = (x - L.box.x) / L.box.r, v = (y - L.box.y) / L.box.r; aim = Math.max(Math.abs(u), Math.abs(v)) < 1.05 ? [u, v] : null; });
+    cvMind.addEventListener('pointermove', e => {
+      const [x, y] = at(cvMind, e); aim = null;
+      let best = 40; for (let i = -9; i <= 9; i++) for (let j = -9; j <= 9; j++) { const m = mind(i / 10, j / 10), d = Math.hypot(m[0] - x, m[1] - y); if (d < best) { best = d; aim = [i / 10, j / 10]; } }
     });
-    ['pointerleave', 'pointercancel'].forEach(k => cv.addEventListener(k, () => { aim = null; }));
+    both.forEach(cv => ['pointerleave', 'pointercancel'].forEach(k => cv.addEventListener(k, () => { aim = null; })));
 
     for (let i = 0; i < 1500; i++) step(1 / 60);
-    if (document.fonts) document.fonts.load('21px "Crimson Text"').then(() => { if (still.matches && cv.width) draw(); });
+    if (document.fonts) document.fonts.load('21px "Crimson Text"').then(() => { if (still.matches && g) draw(); });
     let last = 0;
     (function loop(now) {
-      if (!cv.isConnected) return; requestAnimationFrame(loop);
-      const dt = Math.min(.05, ((now || 0) - last) / 1000), fresh = size(), b = cv.getBoundingClientRect(); last = now || 0;
-      if (!cv.clientWidth || (!fresh && (document.hidden || b.bottom < 0 || b.top > innerHeight))) return;
+      if (!cvRoom.isConnected) return; requestAnimationFrame(loop);
+      const dt = Math.min(.05, ((now || 0) - last) / 1000), fresh = size(), seen = both.some(cv => { const b = cv.getBoundingClientRect(); return b.bottom > 0 && b.top < innerHeight; }); last = now || 0;
+      if (!cvRoom.clientWidth || (!fresh && (document.hidden || !seen))) return;
       if (still.matches) { if (fresh) draw(); return; }
       step(dt); draw();
     })();

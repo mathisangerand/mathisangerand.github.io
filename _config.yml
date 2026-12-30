@@ -1,6 +1,6 @@
 # Settings of the site. After a change here, GitHub rebuilds everything by itself.
 title: Mathis Angerand
-description: Cognitive science at ENS Paris–PSL. Internal representations in brains and in machines.
+description: CogSci student at ENS Paris–PSL
 url: https://mathisangerand.github.io
 lang: en
 timezone: Europe/Paris

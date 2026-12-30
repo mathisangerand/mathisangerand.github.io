@@ -1,4 +1,4 @@
-# One entry per project with a public repository. "drawing" is a file in _includes, "caption" the text under it,
+# One entry per project with a public repository. "map" is the animated drawing beside the text (room or mind, in assets/drawing.js), "drawing" is a file in _includes, "caption" the text under it,
 # "short" and "place" the two lines in the list on the left. Keep "title" under about 70 characters, to fit on one line.
 - id: thoughts
   title: Semantic encoders for spontaneous-thought reports
@@ -8,6 +8,8 @@
   where: Master internship, LSCP, ENS Paris–PSL
   with: Python, FastText, sentence embeddings, Qwen and BERT
   code: https://github.com/mathisangerand/Thought-Encoders_Public
+  map: mind
+  map_alt: Animated drawing. A path goes through groups of related thoughts, such as my last birthday, then chocolate cake.
   drawing: diagram-thoughts.svg
   caption: "Three ways to measure how far a report *w<sub>t</sub>* is from the ones before. *x* and *e* are the vectors of a report, *p* is the probability given by the model. The boundary test is also run on the groups that participants make of their own reports. The reports and plots shown are invented."
   text: |
@@ -22,8 +24,10 @@
   place: Donato lab, 2025
   when: 2025, four months
   where: Master thesis, Donato lab, Biozentrum, University of Basel
-  with: Python, calcium imaging, a modified version of Opexebo
+  with: Python, calcium imaging and a re-engineered Opexebo pipeline
   code: https://github.com/mathisangerand/MorphExp_Public
+  map: room
+  map_alt: Animated drawing. A mouse explores a box, and groups of cells fire at given places.
   drawing: diagram-morph.svg
   caption: "**a**, The boxes, to scale. The walls keep the same total length. **b**, Path of the mouse and activity of one cell, then its rate map. **c** to **e**, Three comparisons between two boxes A and B. The data shown are invented."
   text: |
