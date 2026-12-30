@@ -4,8 +4,8 @@
   title: Semantic encoders for spontaneous-thought reports
   short: Spontaneous thought
   place: LSCP, 2026
-  when: 2026, four months
-  where: Master internship, LSCP, ENS Paris–PSL
+  when: 2026, four months, part-time
+  where: Master Internship (M1), LSCP, ENS Paris–PSL
   with: Python, FastText, sentence embeddings, Qwen and BERT
   code: https://github.com/mathisangerand/Thought-Encoders_Public
   map: mind
@@ -22,9 +22,9 @@
   title: CA3 spatial coding along a square-to-circle morph continuum
   short: CA3 spatial coding
   place: Donato lab, 2025
-  when: 2025, four months
-  where: Master thesis, Donato lab, Biozentrum, University of Basel
-  with: Python, calcium imaging and a re-engineered Opexebo pipeline
+  when: 2025, four months, full-time
+  where: Master Thesis, Donato lab, Biozentrum, University of Basel
+  with: Python, Calcium imaging, Opexebo pipeline adapted to morphing boxes
   code: https://github.com/mathisangerand/MorphExp_Public
   map: room
   map_alt: Animated drawing. A mouse explores a box, and groups of cells fire at given places.
