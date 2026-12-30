@@ -48,7 +48,7 @@ nav img { width: 18px; height: 18px; margin-left: 5px; vertical-align: -3px; }
 /* home */
 .hello { margin-bottom: 40px; } .hello p { max-width: 46em; }
 /* the animated drawing of a project, in the same tile as the drawing of a post */
-.project-map { display: block; width: 100%; aspect-ratio: 440 / 412; background: #f8fafc; border: 1px solid #e0e5ec; border-radius: 10px; touch-action: pan-y; }
+.project-map { display: block; width: 100%; aspect-ratio: 440 / 412; background: #f8fafc; box-shadow: inset 0 0 0 1px #e0e5ec; border-radius: 10px; touch-action: pan-y; }
 
 .rows { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 11px 20px; margin: 0; }
 .rows.short { grid-template-columns: 44px minmax(0, 1fr); gap: 6px 12px; }

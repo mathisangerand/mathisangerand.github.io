@@ -61,9 +61,17 @@
 
     const wall = (r, down) => { const p = new Path2D(); for (let i = 0; i <= 200; i++) { const c = Math.cos(i / 200 * TAU), s = Math.sin(i / 200 * TAU), k = r / norm(c, s, S.n); p.lineTo(L.box.x + c * k, L.box.y + s * k + (down || 0)); } p.closePath(); return p; };
     const disc = (x, y, r, fill, line) => { g.beginPath(); g.arc(x, y, r, 0, TAU); if (fill) { g.fillStyle = fill; g.fill(); } if (line) { g.strokeStyle = INK; g.lineWidth = line; g.stroke(); } };
-    // three rings, each running from one colour to the other and back, turned a little more than the ring around it
-    const patch = (x, y, r, p, a) => { [[1, .17], [.68, .26], [.36, .4]].forEach(([k, o], i) => { let f = p.c; if (g.createConicGradient) { f = g.createConicGradient(i * 1.9 + p.x * 3 + S.t * .12, x, y); [p.c, p.d, p.c].forEach((c, j) => f.addColorStop(j / 2, c)); } g.globalAlpha = Math.min(1, o * a); disc(x, y, r * k, f); }); g.globalAlpha = 1; };
-    const path = (map, a) => { g.globalAlpha = a; g.strokeStyle = INK; g.lineWidth = 1; g.beginPath(); S.trail.forEach(q => g.lineTo(...map(q[0], q[1]))); g.stroke(); g.globalAlpha = 1; };
+    // a patch: three rings, each running from one colour to the other and back. It is painted once, on its own small canvas, then copied into every image: painting it each time would slow the animation down
+    const RINGS = [[1, .17], [.68, .26], [.36, .4]], FULL = 1.45, MIND = 72;
+    const paint = (p, map, r) => {
+      const k = map.k, R = Math.ceil(r * k) + 2, c = p[map.id] || (p[map.id] = document.createElement('canvas')), q = c.getContext('2d');
+      if (c.width !== R * 2) c.width = c.height = R * 2; else q.clearRect(0, 0, R * 2, R * 2);
+      RINGS.forEach(([m, o], i) => { let f = p.c; if (q.createConicGradient) { f = q.createConicGradient(i * 1.9 + p.x * 3 + S.t * .12, R, R); [p.c, p.d, p.c].forEach((v, n) => f.addColorStop(n / 2, v)); } q.globalAlpha = o * FULL; q.fillStyle = f; q.beginPath(); q.arc(R, R, r * k * m, 0, TAU); q.fill(); });
+    };
+    const patch = (x, y, p, map, scale, a) => { const c = p[map.id], w = c.width / map.k * scale; g.globalAlpha = Math.min(1, a / FULL); g.drawImage(c, x - w / 2, y - w / 2, w, w); g.globalAlpha = 1; };
+    const ROOM = { id: 'inRoom', cv: cvRoom, k: 0, r: p => p.r * L.box.r }, THOUGHT = { id: 'inMind', cv: cvMind, k: 0, r: () => MIND };
+    let turnOf = 0;                                               // the colours turn slowly: one patch is painted again at each image
+    const path = (map, a) => { g.globalAlpha = a; g.strokeStyle = INK; g.lineWidth = 1.25; g.beginPath(); S.trail.forEach(q => g.lineTo(...map(q[0], q[1]))); g.stroke(); g.globalAlpha = 1; };
     const rings = map => { S.rings.forEach(r => { const u = S.t - r[2]; g.globalAlpha = .7 * (1 - u / 1.2); disc(...map(r[0], r[1]), 6 + u * 36, null, 1.1); }); g.globalAlpha = 1; };
     const text = (s, x, y, size, a) => { g.globalAlpha = a; g.font = size + 'px "Crimson Text", Georgia, serif'; g.strokeStyle = 'rgba(255,255,255,.85)'; g.lineWidth = 4; g.strokeText(s, x, y); g.fillStyle = INK; g.fillText(s, x, y); g.globalAlpha = 1; };
     function mouse(size) {
@@ -73,17 +81,17 @@
       g.fillStyle = FUR; g.fill(b); g.stroke(b); [-12, 12].forEach(y => disc(10, y, 7, '#e4dfdd', 2)); g.restore();
     }
     const start = cv => { g = cv.getContext('2d'); g.setTransform(cv.width / L.W, 0, 0, cv.height / L.H, 0, 0); g.clearRect(0, 0, L.W, L.H); g.lineJoin = g.lineCap = 'round'; g.textAlign = 'center'; };
-    function draw() {
-      // the room
+    function drawRoom() {
       start(cvRoom);
-      const r = L.box.r, floor = wall(r); g.strokeStyle = INK; g.lineWidth = 1.5; g.fillStyle = SHELL; [wall(r + 10, 11), wall(r + 8)].forEach(p => { g.fill(p); g.stroke(p); });
+      const r = L.box.r, floor = wall(r); g.strokeStyle = INK; g.lineWidth = 1.8; g.fillStyle = SHELL; [wall(r + 10, 11), wall(r + 8)].forEach(p => { g.fill(p); g.stroke(p); });
       g.fillStyle = '#fff'; g.fill(floor); g.save(); g.clip(floor);
-      THEMES.forEach((p, k) => patch(...room(p.x, p.y), p.r * r, p, .85 + .6 * S.glow[k])); path(room, .9);
+      THEMES.forEach((p, k) => patch(...room(p.x, p.y), p, ROOM, 1, .85 + .6 * S.glow[k])); path(room, .9);
       S.spikes.forEach(q => { g.globalAlpha = clamp((KEEP + 6 - S.t + q[3]) / 8, 0, 1); disc(...room(q[0], q[1]), 2.8, THEMES[q[2]].c, .8); }); g.globalAlpha = 1;
-      g.restore(); g.strokeStyle = INK; g.lineWidth = 1.5; g.stroke(floor); rings(room); mouse(.6);
-      // the thoughts
+      g.restore(); g.strokeStyle = INK; g.lineWidth = 1.8; g.stroke(floor); rings(room); mouse(.6);
+    }
+    function drawMind() {
       start(cvMind);
-      THEMES.forEach((p, k) => patch(...mind(p.x, p.y), 66 + 6 * S.glow[k], p, .85 + .6 * S.glow[k])); path(mind, .35); rings(mind); disc(...mind(S.x, S.y), 5, '#fff', 1.8);
+      THEMES.forEach((p, k) => patch(...mind(p.x, p.y), p, THOUGHT, (66 + 6 * S.glow[k]) / MIND, .85 + .6 * S.glow[k])); path(mind, .35); rings(mind); disc(...mind(S.x, S.y), 5, '#fff', 1.8);
       THEMES.forEach((p, k) => {
         const said = S.said[k], [x, y] = mind(p.x, p.y); if (!said.length) return;
         const fade = clamp((LIFE - S.t + said[said.length - 1][1]) / 3, 0, 1);
@@ -91,7 +99,19 @@
       });
     }
 
-    const size = () => { let fresh = false; both.forEach(cv => { const w = Math.round(cv.clientWidth * Math.min(2, devicePixelRatio || 1)); if (!w || cv.width === w) return; L.word = clamp(16 * L.W / cv.clientWidth, 20, 27); cv.width = w; cv.height = Math.round(w * L.H / L.W); fresh = true; }); return fresh; };
+    const views = [[ROOM, drawRoom], [THOUGHT, drawMind]], inSight = cv => { const b = cv.getBoundingClientRect(); return b.bottom > 0 && b.top < innerHeight; };
+    const draw = all => { turnOf = (turnOf + 1) % THEMES.length; views.forEach(([map, show]) => { if (!map.k || (!all && !inSight(map.cv))) return; if (!still.matches) paint(THEMES[turnOf], map, map.r(THEMES[turnOf])); show(); }); };
+
+    // drawn finer than the screen, then reduced by the browser: the lines stay smooth on every screen
+    const size = () => {
+      const d = devicePixelRatio || 1, fine = d < 2 ? d * 2 : 3; let fresh = false;
+      views.forEach(([map]) => {
+        const cv = map.cv, w = Math.round(cv.clientWidth * fine); if (!w || cv.width === w) return;
+        L.word = clamp(16 * L.W / cv.clientWidth, 20, 27); cv.width = w; cv.height = Math.round(w * L.H / L.W); map.k = w / L.W;
+        THEMES.forEach(p => paint(p, map, map.r(p))); fresh = true;
+      });
+      return fresh;
+    };
     // the cursor leads the mouse, from either side
     const at = (cv, e) => { const b = cv.getBoundingClientRect(); return [(e.clientX - b.left) / b.width * L.W, (e.clientY - b.top) / b.height * L.H]; };
     cvRoom.addEventListener('pointermove', e => { const [x, y] = at(cvRoom, e), u = (x - L.box.x) / L.box.r, v = (y - L.box.y) / L.box.r; aim = Math.max(Math.abs(u), Math.abs(v)) < 1.05 ? [u, v] : null; });
@@ -102,14 +122,14 @@
     both.forEach(cv => ['pointerleave', 'pointercancel'].forEach(k => cv.addEventListener(k, () => { aim = null; })));
 
     for (let i = 0; i < 1500; i++) step(1 / 60);
-    if (document.fonts) document.fonts.load('21px "Crimson Text"').then(() => { if (still.matches && g) draw(); });
+    if (document.fonts) document.fonts.load('21px "Crimson Text"').then(() => { if (still.matches && g) draw(true); });
     let last = 0;
     (function loop(now) {
       if (!cvRoom.isConnected) return; requestAnimationFrame(loop);
-      const dt = Math.min(.05, ((now || 0) - last) / 1000), fresh = size(), seen = both.some(cv => { const b = cv.getBoundingClientRect(); return b.bottom > 0 && b.top < innerHeight; }); last = now || 0;
+      const dt = Math.min(.05, ((now || 0) - last) / 1000), fresh = size(), seen = both.some(inSight); last = now || 0;
       if (!cvRoom.clientWidth || (!fresh && (document.hidden || !seen))) return;
-      if (still.matches) { if (fresh) draw(); return; }
-      step(dt); draw();
+      if (still.matches) { if (fresh) draw(true); return; }
+      step(dt); draw(fresh);
     })();
     return { step, draw };
   };
